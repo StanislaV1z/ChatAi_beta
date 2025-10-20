@@ -1,10 +1,10 @@
-var express = require('express');
+const express = require('express');
+const router = express.Router();
+const path = require('path');
 
-var app = express();
-app.get('/', function (req, res) {
-  res.send('Hello World!');
+//Analiza la ruta y el protocolo y reacciona en consecuencia
+router.get('/',function(req,res){
+  res.sendFile(path.resolve('views/index.html'));
 });
 
-app.listen(3000, function () {
-  console.log('Example app listening on port 3000!');
-});
+module.exports = router;
