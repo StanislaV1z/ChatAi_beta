@@ -19,3 +19,5 @@ Esto creará una carpeta **node_modules** que **nunca deberemos de subir a git**
 4. Fijate bien en la consola para ver si hay errores de ejecución. Ten presente la necesidad de paquetes complementarios a la instalación inicial de NODE.
 
 `npm install express --save`
+
+5. Busca en internet (no chatgpt) para que sirve el paquete "body-parser".
