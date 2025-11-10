@@ -2,12 +2,14 @@
   "name": "chat_exam",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "start": "node ./app.js",
     "dev": "nodemon ./app.js"
   },
   "dependencies": {
     "body-parser": "^1.18.3",
+    "express": "^4.17.1",
     "debug": "~2.6.9",
     "mongoose": "^5.12.3"
   },
