@@ -1,11 +1,12 @@
-const mongoose = require('mongoose');
+var mongoose = require('mongoose');
+    Schema = mongoose.Schema; 
 
-const messageSchema = new mongoose.Schema({
-  ChanelID: { type: String, required: true },
-  UserID: { type: String, required: true },
-  UserName: { type: String, required: true },
-  Message: { type: String, required: true },
-  Type: { type: String, enum: ['human', 'AI'], required: true },
+var messageSchema = new Schema({
+  ChanelID: { type: String},
+  UserID: { type: String},
+  UserName: { type: String},
+  Message: { type: String},
+  Type: { type: String, enum: ['human', 'AI']},
   Timestamp: { type: Date, default: Date.now }
 });
 
