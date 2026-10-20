@@ -1,13 +1,14 @@
-var mongoose = require('mongoose');
-    Schema = mongoose.Schema; 
-
+//data base mensajes
+// models/user.js
+var mongoose = require('mongoose'),
+    Schema = mongoose.Schema;
 var messageSchema = new Schema({
-  ChanelID: { type: String},
-  UserID: { type: String},
-  UserName: { type: String},
-  Message: { type: String},
-  Type: { type: String, enum: ['human', 'AI']},
-  Timestamp: { type: Date, default: Date.now }
+    chanelID: Number,
+    userID: Number,
+    userName: String,
+    messaje: String,
+    type: String,
+    timestamp: Date
 });
-
-module.exports = mongoose.model('Message', messageSchema);
+//Export the schema  
+module.exports = mongoose.model('chatAI', messageSchema);
