@@ -1,13 +1,28 @@
 import express from 'express';
-import path from 'path';
 import { list } from '../controllers/base.js';
 
 const router = express.Router();
 
-//Analiza la ruta y el protocolo y reacciona en consecuencia
-router.get('/',function(req,res){
-  res.sendFile(path.resolve('views/index.html'));
+router.get('/', function(req, res) {
+    res.render('index');
 });
-router.get('/list',list);
+
+router.get('/login', function(req, res) {
+    res.render('login');
+});
+
+router.get('/register', function(req, res) {
+    res.render('register');
+});
+
+router.get('/menu', function(req, res) {
+    res.render('menu');
+});
+
+router.get('/chat', function(req, res) {
+    res.render('chatRoom');
+});
+
+router.get('/list', list);
 
 export default router;
