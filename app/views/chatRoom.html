@@ -9,28 +9,38 @@
 
 <body>
     <a href="menu.html">Volver al menu</a>
+
     <h1>Sala de Chat</h1>
     <div class="chat">
-        <div class="group">
-            <select name="selectChat" name="selectChat">
+        <div class="selectRoom">
+            <label for="selectChat">Selecciona Sala</label>
+            <select name="selectChat">
                 <option value="chat[]">chat</option>
             </select>
         </div>
 
-        <div class="mistages">
-            <div>
-                <p class="mistage[]">Prueba 1</p>
-            </div>
-
-        </div>
-
-        <div class="mistage">
-            <input type="chatbox" name="chat">
-            <input type="checkbox" id="ia" name="ia-option" value="IA">
-            <label for="ia">IA</label>
+        <div class="createRoom">
+            <label for="">Nueva sala:</label>
+            <input type="text" name="NewRoom" placeholder="Escribe el nombre de la sala" autocomplete="off">
+            <button type="button" id="createRoomBtn">Crear</button>
         </div>
     </div>
-    <button type="button" name="SubmitButton">Enviar</button>
+
+    <div class="messages">
+        <div class="message">
+            <p class="message[]">Prueba 1</p>
+        </div>
+    </div>
+
+    <form name="chat-form" class="chat-form">
+        <input type="text" id="message-input" name="chat" placeholder="Escribe un mensaje..." required autocomplete="off">
+
+        <div class="ai-option">
+            <input type="checkbox" id="ia-checkbox" name="ia-option" value="IA">
+            <label for="ia-checkbox">IA</label>
+        </div>
+        </div>
+        <button type="button" name="SubmitButton">Enviar</button>
 </body>
 
 </html>
