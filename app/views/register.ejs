@@ -4,33 +4,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>egister</title>
+    <title>Register</title>
+    <link rel="stylesheet" href="/css/style.css">
 </head>
 
 <body>
     <nav class="navbar">
-        <a href="/base/menu">Menu</a>
+        <a href="/base/menu">
+            <img src="/imatges/icons/logo.png" width="40" height="40" alt="logo">
+        </a>
         <a href="/base/login">Login</a>
-        <a href="/base/register">Register</a>
         <a href="/base/chat">Chat Room</a>
     </nav>
     <h1>Registro</h1>
-    <form action="/users/register" method="post" id="registerForm">
+    <form id="registerForm">
         <div>
             <label>Usuario: </label>
-            <input type="text" name="userName" required>
+            <input type="text" id="userName" name="userName" required>
         </div>
         <div>
             <label>Contraseña: </label>
-            <input type="password" name="password" required>
+            <input type="password" id="password" name="password" required>
         </div>
-        <!--<div>
-            <label>Confirmar contraseña: </label>
-            <input type="password" required>
-        </div>-->
         <button type="submit">Registrarse</button>
     </form>
-    <p>¿Ya tienes una cuenta? <a href="/base/login">Inicia sesión</a></p>
+
+    <p>¿Ya tienes una cuenta? <a href="/login">Inicia sesión</a></p>
+    <script src="/js/register.js"></script>
 </body>
 
 </html>

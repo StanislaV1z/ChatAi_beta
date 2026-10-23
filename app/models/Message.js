@@ -1,5 +1,6 @@
-var mongoose = require('mongoose'),
-    Schema = mongoose.Schema;
+import mongoose from 'mongoose';
+
+var Schema = mongoose.Schema;
 
 var messageSchema = new Schema({
     chanelID: String,
@@ -10,4 +11,4 @@ var messageSchema = new Schema({
     timeStamp: Date
 });
 
-module.exports = mongoose.model('messageSchema', messeges);
+export default mongoose.model('messageSchema', messageSchema);
