@@ -20,8 +20,8 @@
     <div class="chat">
         <div class="selectRoom">
             <label for="selectChat">Selecciona Sala</label>
-            <select name="selectChat">
-                <option value="chat[]">chat</option>
+            <select name="selectChat" id="selectChat">
+                <option value="1">Sala 1</option>
             </select>
         </div>
         <div class="createRoom">
@@ -31,7 +31,7 @@
         </div>
     </div>
 
-    <div class="messages">
+    <div class="messages" id="messages">
         <div class="message">
             <p class="message[]">Prueba 1</p>
         </div>
@@ -45,7 +45,9 @@
             <label for="ia-checkbox">IA</label>
         </div>
         </div>
-        <button type="button" name="SubmitButton">Enviar</button>
+        <button type="button" id="sendButton">Enviar</button>
+
+        <script src="/js/chat.js"></script>
 </body>
 
 </html>

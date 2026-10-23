@@ -15,19 +15,19 @@
         <a href="/base/chat">Chat Room</a>
     </nav>
     <h1>Registro</h1>
-    <form id="registerForm">
+    <form action="/users/register" method="post" id="registerForm">
         <div>
-            <label>Usuario:</label>
-            <input type="text" id="reg_user" required>
+            <label>Usuario: </label>
+            <input type="text" name="userName" required>
         </div>
         <div>
-            <label>Contrasena:</label>
-            <input type="password" id="reg_password" required>
+            <label>Contraseña: </label>
+            <input type="password" name="password" required>
         </div>
-        <div>
-            <label>Confirmar contrasena:</label>
-            <input type="password" id="reg_confirm_password" required>
-        </div>
+        <!--<div>
+            <label>Confirmar contraseña: </label>
+            <input type="password" required>
+        </div>-->
         <button type="submit">Registrarse</button>
     </form>
     <p>¿Ya tienes una cuenta? <a href="/base/login">Inicia sesión</a></p>
