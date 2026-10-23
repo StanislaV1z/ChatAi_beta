@@ -1,6 +1,8 @@
 import express from 'express';
 import path from 'path';
 import baseRouter from './routes/base.js'; 
+import mongoose from 'mongoose';
+import messagesRouter from './routes/messages.js';
 
 //creamos una aplicación de tipo "express"
 var app = express();
@@ -19,8 +21,13 @@ app.use(express.static('public'));
 //Asociamos a http://localhost/base los comportamiento de las URLS, definidas en el archivo 'routes/base'
 app.use('/base',baseRouter);
 
+// Router de mensajes
+app.use('/messages', messagesRouter);
+
 
 //Hacemos que nuestra aplciación escuche a traves del puerto 3000
+mongoose.connect('mongodb://admin:admin@mongo:27017/chatai?authSource=admin');
+
 app.listen(3000, function () {
   console.log('Example app listening on port 3000!');
 });
