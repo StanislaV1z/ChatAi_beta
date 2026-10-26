@@ -1,19 +1,23 @@
 const registerForm = document.getElementById('registerForm');
 
-registerForm.addEventListener('submit', async (e) => {
+registerForm.addEventListener('submit', async function (e) {
     e.preventDefault();
+
     const userName = document.getElementById('userName').value;
     const password = document.getElementById('password').value;
 
-    const response = await fetch('/register', {
+    const regis = await fetch('/base/users/register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ userName, password })
+        body: JSON.stringify({
+            userName: userName,
+            password: password
+        })
     });
-    if (response.ok) {
-        window.location.href = '/menu';
+    
+    if (regis.ok) {
+        window.location.href = '/base/login';
     } else {
-        const errorText = await response.text();
-        alert(errorText || 'Error al registrar');
+        alert('Error al registrar');
     }
 });

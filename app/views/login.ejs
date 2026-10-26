@@ -16,18 +16,19 @@
         <a href="/base/chat">Chat Room</a>
     </nav>
     <h1>Acceso</h1>
-    <form id="idForm" action="/users/login" method="POST">
+    <form id="loginForm">
         <div>
             <label>Usuario: </label>
-            <input type="text" name="userName" required>
+            <input type="text" name="userName">
         </div>
         <div>
             <label>Contraseña: </label>
-            <input type="password" name="password" required>
+            <input type="password" name="password">
         </div>
         <button type="submit">Acceso</button><br>
     </form>
     <a href="/base/register">Crear Cuenta</a>
+    <script src="/js/login.js"></script>
 </body>
 
 </html>

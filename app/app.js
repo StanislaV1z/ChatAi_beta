@@ -4,6 +4,7 @@ import baseRouter from './routes/base.js';
 import mongoose from 'mongoose';
 import messagesRouter from './routes/messages.js';
 import registerRouter from './routes/register.js';
+import loginRouter from './routes/login.js';
 
 //creamos una aplicación de tipo "express"
 var app = express();
@@ -25,7 +26,8 @@ app.use('/base',baseRouter);
 // Router de mensajes
 app.use('/messages', messagesRouter);
 
-app.use('/register', registerRouter);
+app.use('/base', registerRouter);
+app.use('/base', loginRouter);
 
 
 //Hacemos que nuestra aplciación escuche a traves del puerto 3000
