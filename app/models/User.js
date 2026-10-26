@@ -1,9 +1,10 @@
-var mongoose = require('mongoose'),
-    Schema = mongoose.Schema;
+import mongoose from 'mongoose';
+
+var Schema = mongoose.Schema;
 
 var userSchema = new Schema({
     userName: String,
-    userdId: String,
+    userId: String,
     password: String
 });
-module.exports = mongoose.model('User', userSchema);
+export default mongoose.model('User', userSchema);
