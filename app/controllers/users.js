@@ -26,7 +26,7 @@ export const login = async (req, res) => {
         if (!user) {
             return res.json({ error: 'Usuario o contraseña incorrectos' });
         }
-        res.json({ ok: true, userName: user.userName, userId: user.userId });
+        res.json({ userName: user.userName, userId: user.userId });
     } catch (error) {
         console.error('Error login: ${error}');
     }
