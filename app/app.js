@@ -3,6 +3,8 @@ import path from 'path';
 import baseRouter from './routes/base.js'; 
 import mongoose from 'mongoose';
 import messagesRouter from './routes/messages.js';
+import registerRouter from './routes/register.js';
+import loginRouter from './routes/login.js';
 
 //creamos una aplicación de tipo "express"
 var app = express();
@@ -24,9 +26,19 @@ app.use('/base',baseRouter);
 // Router de mensajes
 app.use('/messages', messagesRouter);
 
+app.use('/base', registerRouter);
+app.use('/base', loginRouter);
+
 
 //Hacemos que nuestra aplciación escuche a traves del puerto 3000
-mongoose.connect('mongodb://admin:admin@mongo:27017/chatai?authSource=admin');
+mongoose.connect(
+  `mongodb://admin:admin123@mongo:27017/chatai?authSource=admin`,
+  { useCreateIndex: true, useUnifiedTopology: true, useNewUrlParser: true },
+  (err, res) => {
+    if (err) console.log(`ERROR: connecting to Database.  ${err}`);
+    else console.log(`Database Online`);
+  }
+);
 
 app.listen(3000, function () {
   console.log('Example app listening on port 3000!');
