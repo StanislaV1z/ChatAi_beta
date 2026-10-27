@@ -18,7 +18,7 @@ loginForm.addEventListener('submit', async (e) => {
     if (logn.ok) {
         const data = await logn.json();
         localStorage.setItem('userName', data.userName);
-        window.location.href = '/base/menu';
+        window.location.href = '/base/chat';
     } else {
         alert('Usuario o contraseña incorrectos');
     }

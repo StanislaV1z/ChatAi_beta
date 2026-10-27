@@ -11,4 +11,4 @@ var messageSchema = new Schema({
     timeStamp: Date
 });
 
-export default mongoose.model('messageSchema', messageSchema);
+export default mongoose.model('Message', messageSchema);

@@ -18,7 +18,7 @@
     </nav>
 
     <h1>Sala de Chat</h1>
-    <div class="chat">
+    <div class="createRoom">
         <div class="selectRoom">
             <label for="selectChat">Selecciona Sala</label>
             <select name="selectChat" id="selectChat">
@@ -26,29 +26,21 @@
             </select>
         </div>
         <div class="createRoom">
-            <label for="">Nueva sala:</label>
-            <input type="text" name="NewRoom" placeholder="Escribe el nombre de la sala" autocomplete="off">
+            <label for="newRoomInput">Nueva sala:</label>
+            <input type="text" name="newRoomInput" placeholder="Escribe el nombre de la sala" autocomplete="off">
             <button type="button" id="createRoomBtn">Crear</button>
         </div>
     </div>
-
-    <div class="messages" id="messages">
-        <div class="message">
-            <p class="message[]">Prueba 1</p>
-        </div>
+    <div class="messages" id="messagesDiv">
     </div>
-
     <form name="chat-form" class="chat-form">
         <input type="text" id="message-input" name="chat" placeholder="Escribe un mensaje..." required autocomplete="off">
-
         <div class="ai-option">
             <input type="checkbox" id="ia-checkbox" name="ia-option" value="IA">
             <label for="ia-checkbox">IA</label>
         </div>
-        </div>
         <button type="button" id="sendButton">Enviar</button>
-
-        <script src="/js/chat.js"></script>
+    </form>
+    <script src="/js/chat.js"></script>
 </body>
-
 </html>

@@ -3,10 +3,12 @@ import User from '../models/User.js';
 export const register = async (req, res) => {
     try {
         const { userName, password } = req.body;
+        
         const exists = await User.findOne({ userName });
         if (exists) {
-            return res.status(400).json({ message: 'El usuario ya existe' });
+            return res.json({ ok: false, message: 'El usuario ya existe' });
         }
+        
         const save = new User({ userName, password });
         save.userId = save._id.toString();
         await save.save();
@@ -19,9 +21,10 @@ export const register = async (req, res) => {
 export const login = async (req, res) => {
     try {
         const { userName, password } = req.body;
+        
         const user = await User.findOne({ userName, password });
         if (!user) {
-            return res.status(401).json({ message: 'Usuario o contraseña incorrectos' });
+            return res.json({ ok: false, message: 'Usuario o contraseña incorrectos' });
         }
         res.json({ ok: true, userName: user.userName, userId: user.userId });
     } catch (error) {
