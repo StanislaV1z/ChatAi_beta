@@ -6,15 +6,15 @@ export const register = async (req, res) => {
         
         const exists = await User.findOne({ userName });
         if (exists) {
-            return res.json({ ok: false, message: 'El usuario ya existe' });
+            return res.json({ error: 'El usuario ya existe' });
         }
         
         const save = new User({ userName, password });
         save.userId = save._id.toString();
         await save.save();
-        res.json({ ok: true });
+        res.json({ userName: save.userName });
     } catch (error) {
-        console.error(`Error saving user: ${error}`);
+        console.error('Error saving user: ${error}');
     }
 };
 
@@ -24,10 +24,10 @@ export const login = async (req, res) => {
         
         const user = await User.findOne({ userName, password });
         if (!user) {
-            return res.json({ ok: false, message: 'Usuario o contraseña incorrectos' });
+            return res.json({ error: 'Usuario o contraseña incorrectos' });
         }
-        res.json({ ok: true, userName: user.userName, userId: user.userId });
+        res.json({ userName: user.userName, userId: user.userId });
     } catch (error) {
-        console.error(`Error login: ${error}`);
+        console.error('Error login: ${error}');
     }
 };
