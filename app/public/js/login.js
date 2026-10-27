@@ -1,10 +1,17 @@
 const loginForm = document.getElementById('loginForm');
+const message = document.getElementById('message');
 
 loginForm.addEventListener('submit', async (e) => {
     e.preventDefault();
 
     const userName = document.getElementById('userName').value;
     const password = document.getElementById('password').value;
+
+    if (userName === '' || password === '') {
+        message.textContent = 'Rellena todos los campos';
+        message.className = 'error';
+        return;
+    }
 
     const logn = await fetch('/base/users/login', {
         method: 'POST',
@@ -15,11 +22,12 @@ loginForm.addEventListener('submit', async (e) => {
         })
     });
     
-    if (logn.ok) {
-        const data = await logn.json();
-        localStorage.setItem('userName', data.userName);
-        window.location.href = '/base/chat';
+    const err = await logn.json();
+    
+    if (err.error) {
+        message.textContent = err.error;
+        message.className = 'error';
     } else {
-        alert('Usuario o contraseña incorrectos');
+        window.location.href = '/base/menu';
     }
 });
