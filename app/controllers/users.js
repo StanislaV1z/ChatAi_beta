@@ -1,6 +1,8 @@
-import User from '../models/User.js';
+const User = require('../models/User.js');
+
 
 export const register = async (req, res) => {
+
     try {
         const { userName, password } = req.body;
         
@@ -31,3 +33,7 @@ export const login = async (req, res) => {
         console.error('Error login: ${error}');
     }
 };
+
+module.exports ={
+
+}
