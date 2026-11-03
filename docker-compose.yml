@@ -11,6 +11,16 @@ services:
     ports:
       - 3000:3000
 
+  web:
+  # nginx
+    image: nginx:latest
+    container_name: web-compose
+    ports:
+      - "8888:80"
+    volumes:
+      - ./web:/usr/share/nginx/html
+    restart: unless-stopped
+
   mongo:
     # Mongo
     image: mongo:7
@@ -38,6 +48,9 @@ services:
       ME_CONFIG_BASICAUTH_PASSWORD: admin
     depends_on:
       - mongo
+
+    
+
 
 volumes:
   mongo_data:

@@ -18,6 +18,6 @@ export const createMessage = async(req, res) => {
         await newMessage.save();
         res.json(newMessage);
     } catch (error) {
-        res.status(500).json({ error: error.message });
+        res.json({ ok: false, error: error.message });
     }
 };

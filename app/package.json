@@ -12,7 +12,8 @@
     "debug": "~2.6.9",
     "ejs": "7.0.1",
     "express": "^4.17.1",
-    "mongoose": "^5.12.3"
+    "mongoose": "^5.12.3",
+    "socket.io": "^4.8.4"
   },
   "devDependencies": {
     "nodemon": "^2.0.22"

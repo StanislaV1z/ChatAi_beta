@@ -5,6 +5,7 @@ import mongoose from 'mongoose';
 import messagesRouter from './routes/messages.js';
 import registerRouter from './routes/register.js';
 import loginRouter from './routes/login.js';
+import webServer from './public/js/io.js';
 
 //creamos una aplicación de tipo "express"
 var app = express();
@@ -28,6 +29,9 @@ app.use('/messages', messagesRouter);
 
 app.use('/base', registerRouter);
 app.use('/base', loginRouter);
+
+// socket
+require("./io", webServer);
 
 
 //Hacemos que nuestra aplciación escuche a traves del puerto 3000
