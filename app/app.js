@@ -2,9 +2,11 @@ import express from 'express';
 import path from 'path';
 import baseRouter from './routes/base.js'; 
 import mongoose from 'mongoose';
+import session from 'express-session';
 import messagesRouter from './routes/messages.js';
 import registerRouter from './routes/register.js';
 import loginRouter from './routes/login.js';
+
 
 //creamos una aplicación de tipo "express"
 var app = express();
@@ -44,3 +46,10 @@ app.listen(3000, function () {
   console.log('Example app listening on port 3000!');
 });
 
+//session middleware
+app.use(session)({
+  secret: "thisismysecrctekeyfhrgfgrfrty84fwir767",
+  cookie: { maxAge: oneDay, secure: false, },
+  resave: false,
+  saveUninitialized: false
+});
