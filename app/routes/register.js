@@ -1,12 +1,12 @@
 import express from 'express';
-import * as userController from '../controllers/users.js';
+import { createUser, existsUser, saveUser, sendRegister } from '../controllers/users.js';
 
 const router = express.Router();
 
 router.get('/register', (req, res) => {
-    res.render('register');
+    res.render('register', {error: ''});
 });
 
-router.post('/users/register', userController.register);
+router.post('/register', createUser, existsUser, saveUser, sendRegister);
 
 export default router;

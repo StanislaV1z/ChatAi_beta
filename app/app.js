@@ -21,9 +21,21 @@ app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 app.use(express.static('public'));
 
+//session middleware
+const oneDay = 1000 * 60 * 60 * 24;
+app.use(session({
+  secret: "thisismysecrctekeyfhrgfgrfrty84fwir767",
+  cookie: { maxAge: oneDay, secure: false },
+  resave: false,
+  saveUninitialized: false
+}));
 
 //Asociamos a http://localhost/base los comportamiento de las URLS, definidas en el archivo 'routes/base'
 app.use('/base',baseRouter);
+
+app.get('/', (req, res) => {
+  res.redirect('/base/menu');
+});
 
 // Router de mensajes
 app.use('/messages', messagesRouter);
@@ -44,12 +56,4 @@ mongoose.connect(
 
 app.listen(3000, function () {
   console.log('Example app listening on port 3000!');
-});
-
-//session middleware
-app.use(session)({
-  secret: "thisismysecrctekeyfhrgfgrfrty84fwir767",
-  cookie: { maxAge: oneDay, secure: false, },
-  resave: false,
-  saveUninitialized: false
 });

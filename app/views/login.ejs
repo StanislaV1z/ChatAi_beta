@@ -16,7 +16,7 @@
         <a href="/base/chat">Chat Room</a>
     </nav>
     <h1>Acceso</h1>
-    <form id="loginForm">
+    <form action="/base/login" method="POST">
         <div>
             <label>Usuario: </label>
             <input type="text" id="userName" name="userName">
@@ -28,10 +28,9 @@
         <button type="submit">Acceso</button><br>
     </form>
 
-    <p id="message"></p>
+    <p><%= error %></p>
 
     <a href="/base/register">Crear Cuenta</a>
-    <script src="/js/login.js"></script>
 </body>
 
 </html>

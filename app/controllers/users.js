@@ -1,68 +1,47 @@
-const User = require('../models/User.js');
+import User from '../models/User.js';
 
-const createUser = (req, res, next)=>{  
+export const createUser = (req, res, next)=>{  
     const { userName, password } = req.body;
     req.user = new User({ userName, password });
     req.user.userId = req.user._id.toString();
-    next();
+    return next();
 };
 
-const existsUser = async (req, res, next) => {
+export const existsUser = async (req, res, next) => {
     const exists = await User.findOne({ userName: req.user.userName });
     if (exists) {
-        return res.json({ error: 'El usuario ya existe' });
+        return res.render('register', {
+            error: 'El usuario ya existe'
+        });
     }
-    next();
+    return next();
 };
 
 // save in db
-const saveUser = async (req, res, next) => {
+export const saveUser = async (req, res, next) => {
     await req.user.save();
-    req.session.userId = req.user.userId;
-    req.session.userName = req.user.userName;
-    next();
+    return next();
 };
 
-const sendRegister = (req, res) => {
-    return res.json({ 
-        message: 'Usuario registrado con éxito',
-        userName: req.user.userName, 
-        userId: req.user.userId 
-    });
+export const sendRegister = (req, res) => {
+    return res.redirect('/base/login');
 };
 
 
 
-const login = async (req, res, next) => {
+export const login = async (req, res, next) => {
     const { userName, password } = req.body;
-
     const user = await User.findOne({ userName, password });
     if (!user) {
         return res.json({ error: 'Usuario o contraseña incorrectos' });
     }
     req.user = user;
-    next();
+    return next();
 };
 
 // create session
-const sendLogin = (req, res) => {
+export const sendLogin = (req, res) => {
     req.session.userId = req.user._id.toString();
     req.session.userName = req.user.userName;
-
-    return res.json({ 
-        message: 'Login exitoso',
-        userName: req.user.userName, 
-        userId: req.user.userId 
-    });
+    return res.redirect('/base/menu');
 };
-
-module.exports = {
-    // register
-    createUser,
-    existsUser,
-    saveUser,
-    sendRegister,
-    // login
-    login,
-    sendLogin
-}
