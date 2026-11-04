@@ -31,10 +31,21 @@ export const sendRegister = (req, res) => {
 
 export const login = async (req, res, next) => {
     const { userName, password } = req.body;
-    const user = await User.findOne({ userName, password });
-    if (!user) {
-        return res.json({ error: 'Usuario o contraseña incorrectos' });
+
+    if (!userName || !password) {
+        return res.render('login', {
+            error: 'Rellena todos los campos'
+        });
     }
+
+    const user = await User.findOne({ userName, password });
+
+    if (!user) {
+        return res.render('login', {
+            error: 'Usuario o contraseña incorrectos'
+        });
+    }
+
     req.user = user;
     return next();
 };

@@ -14,10 +14,10 @@ registerForm.addEventListener('submit', async function (e) {
         return;
     }
     
-    if (password !== confirmPass){
-        message.textContent = 'Las contraseñas no coinciden';
-        message.className = 'error';
-        return;
+    if (password !== confirmPass) {
+        return res.render('register', {
+            error: 'Las contraseñas no coinciden'
+        });
     }
     
     try {
