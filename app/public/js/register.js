@@ -39,7 +39,13 @@ registerForm.addEventListener('submit', async function (e) {
                 message.className = 'error';
             }
         } else {
-            window.location.href = '/base/login';
+            if(message){
+                message.textContent = ver.message;
+                message.className = 'success';
+            }
+            setTimeout(function () {
+                window.location.href = '/base/login';
+            }, 1500);
         }
     } catch(err){
         console.error('Error register', err);

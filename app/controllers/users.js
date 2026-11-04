@@ -2,6 +2,9 @@ import User from '../models/User.js';
 
 export const createUser = (req, res, next)=>{  
     const { userName, password } = req.body;
+    if (!userName || !password) {
+        return res.json({ error: 'Rellena todos los campos' });
+    }
     req.user = new User({ userName, password });
     req.user.userId = req.user._id.toString();
     return next();
@@ -49,4 +52,19 @@ export const sendLogin = (req, res) => {
     req.session.userId = req.user._id.toString();
     req.session.userName = req.user.userName;
     return res.json({ message: 'Usuario login con éxito' });
+};
+
+// logout
+export const logout = (req, res) => {
+    req.session.destroy(function () {
+        res.redirect('/base/login');
+    });
+};
+
+// only logged
+export const requireLogin = (req, res, next) => {
+    if (!req.session.userId) {
+        return res.redirect('/base/login');
+    }
+    return next();
 };
