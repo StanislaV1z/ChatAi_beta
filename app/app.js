@@ -5,7 +5,8 @@ import mongoose from 'mongoose';
 import messagesRouter from './routes/messages.js';
 import registerRouter from './routes/register.js';
 import loginRouter from './routes/login.js';
-import webServer from './public/js/io.js';
+import { createServer } from 'http';
+import { Server } from 'socket.io';
 
 //creamos una aplicación de tipo "express"
 var app = express();
@@ -30,8 +31,7 @@ app.use('/messages', messagesRouter);
 app.use('/base', registerRouter);
 app.use('/base', loginRouter);
 
-// socket
-require("./io", webServer);
+
 
 
 //Hacemos que nuestra aplciación escuche a traves del puerto 3000
@@ -44,7 +44,20 @@ mongoose.connect(
   }
 );
 
-app.listen(3000, function () {
-  console.log('Example app listening on port 3000!');
+const server = createServer(app);
+const io = new Server(server);
+
+io.on("connection", (socket) => {
+    console.log("Nuevo cliente conectado");
+
+    const userName = socket.request.session.userName;
+
+    socket.emit("connected", {
+        msg: `Bienvenido ${userName}, te has conectado correctamente`
+    });
+
 });
 
+server.listen(3000, () => {
+    console.log("Example app listening on port 3000!");
+});

@@ -1,6 +1,6 @@
 version: '3'
 services:
-  #NODE Service
+  #NODE Service "APP"
   app:
     image: node:22-alpine
     tty: true
@@ -10,6 +10,7 @@ services:
       - /app/node_modules
     ports:
       - 3000:3000
+    command: sh -c "npm install && npm install socket.io && npm run dev"
 
   web:
   # nginx
@@ -48,8 +49,6 @@ services:
       ME_CONFIG_BASICAUTH_PASSWORD: admin
     depends_on:
       - mongo
-
-    
 
 
 volumes:
