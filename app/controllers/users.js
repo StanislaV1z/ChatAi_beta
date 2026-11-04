@@ -10,9 +10,7 @@ export const createUser = (req, res, next)=>{
 export const existsUser = async (req, res, next) => {
     const exists = await User.findOne({ userName: req.user.userName });
     if (exists) {
-        return res.render('register', {
-            error: 'El usuario ya existe'
-        });
+        return res.json({error: `El usuario #${req.user.userName} ya existe` });
     }
     return next();
 };
@@ -24,8 +22,9 @@ export const saveUser = async (req, res, next) => {
 };
 
 export const sendRegister = (req, res) => {
-    return res.redirect('/base/login');
+    return res.json({ message: 'Usuario registrado con éxito' });
 };
+
 
 
 
@@ -33,19 +32,14 @@ export const login = async (req, res, next) => {
     const { userName, password } = req.body;
 
     if (!userName || !password) {
-        return res.render('login', {
-            error: 'Rellena todos los campos'
-        });
+        return res.json({ error: 'Rellena todos los campos' });
     }
 
     const user = await User.findOne({ userName, password });
 
     if (!user) {
-        return res.render('login', {
-            error: 'Usuario o contraseña incorrectos'
-        });
+        return res.json({error: 'Usuario o contraseña incorrectos'});
     }
-
     req.user = user;
     return next();
 };
@@ -54,5 +48,5 @@ export const login = async (req, res, next) => {
 export const sendLogin = (req, res) => {
     req.session.userId = req.user._id.toString();
     req.session.userName = req.user.userName;
-    return res.redirect('/base/menu');
+    return res.json({ message: 'Usuario login con éxito' });
 };

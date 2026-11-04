@@ -1,6 +1,6 @@
 version: '3'
 services:
-  #NODE Service
+  #NODE Service "APP"
   app:
     image: node:22-alpine
     tty: true
@@ -10,6 +10,17 @@ services:
       - /app/node_modules
     ports:
       - 3000:3000
+    command: sh -c "npm install && npm install express-session && npm install socket.io && npm run dev"
+
+  web:
+  # nginx
+    image: nginx:latest
+    container_name: web-compose
+    ports:
+      - "8888:80"
+    volumes:
+      - ./web:/usr/share/nginx/html
+    restart: unless-stopped
 
   mongo:
     # Mongo
@@ -38,6 +49,7 @@ services:
       ME_CONFIG_BASICAUTH_PASSWORD: admin
     depends_on:
       - mongo
+
 
 volumes:
   mongo_data:
