@@ -32,8 +32,8 @@ app.use(session({
 
 // logged user o null
 app.use((req, res, next) => {
-  res.locals.userName = req.session.userName || null;
-  next();
+    res.locals.userName = req.session.userName || null;
+    next();
 });
 
 //Asociamos a http://localhost/base los comportamiento de las URLS, definidas en el archivo 'routes/base'

@@ -23,6 +23,13 @@
             <a href="/base/register">Register</a>
         <% } %>
     </nav>
+    <span>
+        <% if (userName) { %>
+            Hola, <%= userName %>
+        <% } else { %>
+            Guest
+        <% } %>
+    </span>
     
     <div>
         <div class="nav-link">
