@@ -1,19 +1,12 @@
-document.addEventListener("DOMContentLoaded", () => {
+const socket = io();
 
-    const socket = io();
+document.addEventListener("DOMContentLoaded", () => {
 
     socket.on("connect", () => {
         console.log("Conectado al servidor Socket.IO");
     });
 
-});
-
-document.addEventListener("DOMContentLoaded", () => {
-
-    const socket = io();
-
     socket.on("connected", (data) => {
-        alert(data.msg);
-    });
-
+            alert(data.msg);
+        });
 });

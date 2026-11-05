@@ -25,7 +25,7 @@ async function sendMessage() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-            chanelID: chanelID,
+        chanelID: chanelID,
         userID: userID,
         userName: userName,
         message: getMessage,

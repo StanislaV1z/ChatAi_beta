@@ -1,33 +1,63 @@
 import User from '../models/User.js';
 
-export const register = async (req, res) => {
-    try {
-        const { userName, password } = req.body;
-        
-        const exists = await User.findOne({ userName });
-        if (exists) {
-            return res.json({ error: 'El usuario ya existe' });
-        }
-        
-        const save = new User({ userName, password });
-        save.userId = save._id.toString();
-        await save.save();
-        res.json({ userName: save.userName });
-    } catch (error) {
-        console.error('Error saving user: ${error}');
+export const createUser = (req, res, next)=>{  
+    const { userName, password } = req.body;
+    if (!userName || !password) {
+        return res.json({ error: 'Rellena todos los campos' });
     }
+    req.user = new User({ userName, password });
+    req.user.userId = req.user._id.toString();
+    return next();
 };
 
-export const login = async (req, res) => {
-    try {
-        const { userName, password } = req.body;
-        
-        const user = await User.findOne({ userName, password });
-        if (!user) {
-            return res.json({ error: 'Usuario o contraseña incorrectos' });
-        }
-        res.json({ userName: user.userName, userId: user.userId });
-    } catch (error) {
-        console.error('Error login: ${error}');
+
+export const existsUser = async (req, res, next) => {
+    const exists = await User.findOne({ userName: req.user.userName });
+    if (exists) {
+        return res.json({error: `El usuario #${req.user.userName} ya existe` });
     }
+    return next();
+};
+
+// save in db
+export const saveUser = async (req, res, next) => {
+    await req.user.save();
+    return next();
+};
+
+export const sendRegister = (req, res) => {
+    return res.json({ message: 'Usuario registrado con éxito' });
+};
+
+
+
+
+export const login = async (req, res, next) => {
+    const { userName, password } = req.body;
+
+    if (!userName || !password) {
+        return res.json({ error: 'Rellena todos los campos' });
+    }
+
+    const user = await User.findOne({ userName, password });
+
+    if (!user) {
+        return res.json({error: 'Usuario o contraseña incorrectos'});
+    }
+    req.user = user;
+    return next();
+};
+
+// create session
+export const sendLogin = (req, res) => {
+    req.session.userId = req.user._id.toString();
+    req.session.userName = req.user.userName;
+    return res.json({ message: 'Usuario login con éxito' });
+};
+
+// logout
+export const logout = (req, res) => {
+    req.session.destroy(function () {
+        res.redirect('/base/login');
+    });
 };

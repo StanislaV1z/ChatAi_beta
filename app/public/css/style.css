@@ -43,3 +43,11 @@
 body {
     background-color: rgb(255, 244, 253);
 }
+
+.spanr {
+    display: block;
+    text-align: right;
+}
+
+.error { color: red; }
+.success { color: green; }

@@ -5,7 +5,7 @@
     <title>Menu</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
-    <link rel="stylesheet" href="/css/menu.css">
+    <link rel="stylesheet" href="/css/style.css">
 </head>
 
 <body>
@@ -17,6 +17,14 @@
         <a href="/base/register">Register</a>
         <a href="/base/chat">Chat Room</a>
     </nav>
+
+    <span class="spanr">
+        <% if (userName) { %>
+            Usuario actual: <strong><%= userName %></strong>
+        <% } else { %>
+            Guest
+        <% } %>
+    </span>
 
     <div>
         <div class="nav-link">
