@@ -10,6 +10,7 @@ export const createUser = (req, res, next)=>{
     return next();
 };
 
+
 export const existsUser = async (req, res, next) => {
     const exists = await User.findOne({ userName: req.user.userName });
     if (exists) {
@@ -59,12 +60,4 @@ export const logout = (req, res) => {
     req.session.destroy(function () {
         res.redirect('/base/login');
     });
-};
-
-// only logged
-export const requireLogin = (req, res, next) => {
-    if (!req.session.userId) {
-        return res.redirect('/base/login');
-    }
-    return next();
 };

@@ -18,6 +18,21 @@ export const createMessage = async(req, res) => {
         await newMessage.save();
         res.json(newMessage);
     } catch (error) {
-        res.status(500).json({ error: error.message });
+        res.json({ ok: false, error: error.message });
+    }
+};
+
+export const saveMessage = async (message, chanelID, userID, userName) => {
+    try{
+        const save = new Message({
+            chanelID,
+            userID,
+            userName,
+            message,
+        });
+        await save.save();
+        return save;
+    } catch (error){
+        throw error;
     }
 };

@@ -6,7 +6,8 @@ import session from 'express-session';
 import messagesRouter from './routes/messages.js';
 import registerRouter from './routes/register.js';
 import loginRouter from './routes/login.js';
-
+import { createServer } from 'http';
+import { Server } from 'socket.io';
 
 //creamos una aplicación de tipo "express"
 var app = express();
@@ -23,19 +24,20 @@ app.use(express.static('public'));
 
 //session middleware
 const oneDay = 1000 * 60 * 60 * 24;
-app.use(session({
+const sessionMiddleware = session({
   secret: "thisismysecrctekeyfhrgfgrfrty84fwir767",
   cookie: { maxAge: oneDay, secure: false },
   resave: false,
   saveUninitialized: false
-}));
+});
+
+app.use(sessionMiddleware);
 
 // logged user o null
 app.use((req, res, next) => {
-    res.locals.userName = req.session.userName || null;
-    next();
+  res.locals.userName = req.session.userName || null;
+  next();
 });
-
 //Asociamos a http://localhost/base los comportamiento de las URLS, definidas en el archivo 'routes/base'
 app.use('/base',baseRouter);
 
@@ -49,7 +51,6 @@ app.use('/messages', messagesRouter);
 app.use('/base', registerRouter);
 app.use('/base', loginRouter);
 
-
 //Hacemos que nuestra aplciación escuche a traves del puerto 3000
 mongoose.connect(
   `mongodb://admin:admin123@mongo:27017/chatai?authSource=admin`,
@@ -60,6 +61,24 @@ mongoose.connect(
   }
 );
 
-app.listen(3000, function () {
-  console.log('Example app listening on port 3000!');
+const server = createServer(app);
+const io = new Server(server);
+io.engine.use(sessionMiddleware);
+
+io.on("connection", (socket) => {
+    console.log("Nuevo cliente conectado");
+
+    const userName = socket.request.session.userName;
+
+    socket.emit("connected", {
+        msg: `Bienvenido ${userName}, te has conectado correctamente`
+    });
+
+    socket.on("sendMessage", (data) => {
+      console.log(data);
+    });
+});
+
+server.listen(3000, () => {
+    console.log("Example app listening on port 3000!");
 });

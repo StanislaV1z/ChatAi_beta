@@ -21,15 +21,19 @@ async function getMessages() {
     });
 }
 async function sendMessage() {
-    const getMessage = messageinput.value;
-    let messageObject = {
-        chanelID: "1",
-        userID: "demian",
-        userName: "test",
+    const getMessage = await fetch('/base/chats', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+        chanelID: chanelID,
+        userID: userID,
+        userName: userName,
         message: getMessage,
-        type: "human",
+        type: type,
         timeStamp: "6:00"
-    }
+        })
+    });
+
     await fetch('/messages/' + selectRoom.value, {
         method: 'POST',
         headers: {
