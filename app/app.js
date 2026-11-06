@@ -2,6 +2,7 @@ import express from 'express';
 import path from 'path';
 import baseRouter from './routes/base.js'; 
 import mongoose from 'mongoose';
+import MongoStore from 'connect-mongo';
 import session from 'express-session';
 import messagesRouter from './routes/messages.js';
 import registerRouter from './routes/register.js';
@@ -11,6 +12,8 @@ import { Server } from 'socket.io';
 
 //creamos una aplicación de tipo "express"
 var app = express();
+
+const MONGO_URI = 'mongodb://admin:admin123@mongo:27017/chatai?authSource=admin';
 
 // сonfiguración ejs
 app.set('view engine', 'ejs');
@@ -22,13 +25,26 @@ app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 app.use(express.static('public'));
 
+//Hacemos que nuestra aplciación escuche a traves del puerto 3000
+mongoose.connect(MONGO_URI)
+  .then(() => console.log('Database Online MongoDB'))
+  .catch((err) => console.error('ERROR connecting to Database:', err));
+
 //session middleware
 const oneDay = 1000 * 60 * 60 * 24;
 const sessionMiddleware = session({
   secret: "thisismysecrctekeyfhrgfgrfrty84fwir767",
-  cookie: { maxAge: oneDay, secure: false },
   resave: false,
-  saveUninitialized: false
+  saveUninitialized: false,
+  cookie: { 
+    maxAge: oneDay, 
+    secure: false 
+  },
+  store: MongoStore.create({
+    mongoUrl: MONGO_URI,
+    collectionName: 'sessions',
+    ttl: oneDay
+  })
 });
 
 app.use(sessionMiddleware);
@@ -38,6 +54,7 @@ app.use((req, res, next) => {
   res.locals.userName = req.session.userName || null;
   next();
 });
+
 //Asociamos a http://localhost/base los comportamiento de las URLS, definidas en el archivo 'routes/base'
 app.use('/base',baseRouter);
 
@@ -46,20 +63,11 @@ app.get('/', (req, res) => {
 });
 
 // Router de mensajes
-app.use('/messages', messagesRouter);
-
 app.use('/base', registerRouter);
 app.use('/base', loginRouter);
 
-//Hacemos que nuestra aplciación escuche a traves del puerto 3000
-mongoose.connect(
-  `mongodb://admin:admin123@mongo:27017/chatai?authSource=admin`,
-  { useCreateIndex: true, useUnifiedTopology: true, useNewUrlParser: true },
-  (err, res) => {
-    if (err) console.log(`ERROR: connecting to Database.  ${err}`);
-    else console.log(`Database Online`);
-  }
-);
+app.use('/messages', messagesRouter);
+
 
 const server = createServer(app);
 const io = new Server(server);
