@@ -6,6 +6,8 @@ import session from 'express-session';
 import messagesRouter from './routes/messages.js';
 import registerRouter from './routes/register.js';
 import loginRouter from './routes/login.js';
+import chatsRouter from './routes/chats.js';
+import chat from './models/chat.js';
 import { createServer } from 'http';
 import { Server } from 'socket.io';
 
@@ -47,9 +49,15 @@ app.get('/', (req, res) => {
 
 // Router de mensajes
 app.use('/messages', messagesRouter);
-
+app.use('/chats', chatsRouter);
 app.use('/base', registerRouter);
 app.use('/base', loginRouter);
+
+// control por si falla algun controller
+app.use(function(err, req, res, next) {
+  console.log(err);
+  res.send("Error: " + err.message);
+});
 
 //Hacemos que nuestra aplciación escuche a traves del puerto 3000
 mongoose.connect(
@@ -74,8 +82,15 @@ io.on("connection", (socket) => {
         msg: `Bienvenido ${userName}, te has conectado correctamente`
     });
 
+    socket.on("joinRoom", async (chanelID) => {
+      const room = await chat.findOne({ chanelID: chanelID, members: socket.request.session.userId });
+      if (room){
+        socket.join(chanelID);
+      }
+    });
+
     socket.on("sendMessage", (data) => {
-      console.log(fata);
+      socket.to(data.chanelID).emit("newMessage");
     });
 });
 

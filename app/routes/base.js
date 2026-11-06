@@ -3,7 +3,7 @@ import express from 'express';
 const router = express.Router();
 
 function isAuthenticated(req, res, next){
-    if (req.session.userName){
+    if (req.session.userId){
         next()
     } else {
         res.redirect('/base/login');
@@ -20,6 +20,10 @@ router.get('/chat', isAuthenticated, function (req, res, next) {
 
 router.get('/', function (req, res) {
     res.render('menu');
+});
+
+router.get('/chats', isAuthenticated, function(req, res) {
+    res.render('chats');
 });
 
 router.get('/test-session', (req, res) => {

@@ -1,4 +1,4 @@
-const socket = io();
+window.socket = io();
 
 document.addEventListener("DOMContentLoaded", () => {
 
