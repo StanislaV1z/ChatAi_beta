@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mostar salas</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <a href="/base/menu">
+            <img src="/imatges/icons/logo.png" width="40" height="40" alt="logo">
+        </a>
+    </nav>
+    <h1>Sala de Chat</h1>
+    <div class="selectRoom">
+        <label for="selectChat">Selecciona Sala</label>
+        <select id="selectChat"></select>
+        <button type="button" id="enterRoomBtn">Entrar</button>
+    </div>
+    <div class="createRoom">
+        <label for="newRoomInput">Nueva sala:</label>
+        <input type="text" id="newRoomInput" placeholder="Escribe el nombre de la sala" autocomplete="off">
+        <button type="button" id="createRoomBtn">Crear</button>
+    </div>
+    <div class="joinRoom">
+        <label for="joinRoomInput">Unirse con codigo:</label>
+        <input type="text" id="joinRoomInput" placeholder="Código de la sala" autocomplete="off">
+        <button type="button" id="joinRoomBtn">Unirse</button>
+    </div>
+    <script src="/js/Rooms.js"></script>
+</body>
+
+</html>

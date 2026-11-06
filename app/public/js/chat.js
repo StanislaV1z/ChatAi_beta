@@ -1,44 +1,73 @@
 const sendbutton = document.getElementById("sendButton");
-const selectRoom = document.getElementById("selectChat");
-const messageDiv = document.getElementById("messagesDiv");
+const messagesDiv = document.getElementById("messagesDiv");
 const messageinput = document.getElementById("message-input");
 const iaCheck = document.getElementById("ia-checkbox");
-const CreateRoomBtn = document.getElementById("createRoomBtn");
+
+const roomId = new URLSearchParams(location.search).get("room");
+
+if (!roomId) {
+    window.location.href = "/base/chats";
+}
 
 async function getMessages() {
-    const roomId = selectRoom.value;
-    const response = await fetch('/messages/' + roomId);
+    const response = await fetch("/messages/" + roomId);
     const messages = await response.json();
+
     while (messagesDiv.firstChild) {
-        messagesDiv.removeChild(messageDiv.firstChild);
+        messagesDiv.removeChild(messagesDiv.firstChild);
     }
-    messages.forEach(function(message) {
-        const div = document.createElement('div');
-        const p = document.createElement('p');
-        p.textContent = message.userName + ': ' + message.message;
+
+    for (let i = 0; i < messages.length; i++) {
+        const div = document.createElement("div");
+        const p = document.createElement("p");
+
+        p.textContent = messages[i].userName + ": " + messages[i].message;
+
         div.appendChild(p);
         messagesDiv.appendChild(div);
-    });
-}
-async function sendMessage() {
-    const getMessage = messageinput.value;
-    let messageObject = {
-        chanelID: "1",
-        userID: "demian",
-        userName: "test",
-        message: getMessage,
-        type: "human",
-        timeStamp: "6:00"
     }
-    await fetch('/messages/' + selectRoom.value, {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json'
-        },
-        body: JSON.stringify(messageObject)
-    });
-    messageinput.value = "";
-    await getMessages();
+
+    messagesDiv.scrollTop = messagesDiv.scrollHeight;
 }
-sendbutton.addEventListener('click', sendMessage);
-setInterval(getMessages, 3000);
+
+async function sendMessage() {
+    const text = messageinput.value.trim();
+
+    if (text == ""){
+        return;
+    } 
+
+    let type = "human";
+    if (iaCheck.checked) {
+        type = "IA";
+    }
+
+    const data = {
+        message: text,
+        chanelID: roomId
+    };
+    //window.socket.emit("sendMessage", data);
+
+    const response = await fetch("/messages/" + roomId, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: text, type: type })
+    });
+
+    messageinput.value = "";
+    iaCheck.checked = false;
+
+    getMessages();
+}
+
+sendbutton.addEventListener("click", sendMessage);
+
+messageinput.addEventListener("keydown", function(e) {
+    if (e.key == "Enter") {
+        e.preventDefault();
+        sendMessage();
+    }
+});
+
+getMessages();
+setInterval(getMessages, 2000);

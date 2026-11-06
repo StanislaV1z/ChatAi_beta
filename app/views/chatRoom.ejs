@@ -5,36 +5,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>RoomChat</title>
+    <link rel="stylesheet" href="/css/style.css">
 </head>
 
 <body>
     <nav class="navbar">
-        <a href="/menu">Menu</a>
-        <a href="/login">Login</a>
-        <a href="/register">Register</a>
-        <a href="/chat">Chat Room</a>
+        <a href="/base/menu">
+            <img src="/imatges/icons/logo.png" width="40" height="40" alt="logo">
+        </a>
+        <a href="/chats">Salas</a>
     </nav>
-    <a href="/base/menu">Volver al menu</a>
-
-    <h1>Sala de Chat</h1>
-    <div class="chat">
-        <div class="selectRoom">
-            <label for="selectChat">Selecciona Sala</label>
-            <select name="selectChat" id="selectChat">
-                <option value="1">Sala 1</option>
-            </select>
-        </div>
-        <div class="createRoom">
-            <label for="">Nueva sala:</label>
-            <input type="text" name="NewRoom" placeholder="Escribe el nombre de la sala" autocomplete="off">
-            <button type="button" id="createRoomBtn">Crear</button>
-        </div>
-    </div>
-
-    <div class="messages" id="messages">
-        <div class="message">
-            <p class="message[]">Prueba 1</p>
-        </div>
+    </nav>
+    <div class="messages" id="messagesDiv">
     </div>
 
     <form name="chat-form" class="chat-form">
@@ -46,7 +28,10 @@
         </div>
         </div>
         <button type="button" id="sendButton">Enviar</button>
+    </form>
 
+        <script src="/socket.io/socket.io.js"></script>
+        <script src="/js/socket.js"></script>
         <script src="/js/chat.js"></script>
 </body>
 

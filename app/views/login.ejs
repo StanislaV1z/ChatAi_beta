@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login</title>
     <link rel="stylesheet" href="/css/style.css">
+    <script src="/js/login.js" defer></script>
 </head>
 
 <body>
@@ -15,8 +16,9 @@
         <a href="/base/register">Register</a>
         <a href="/base/chat">Chat Room</a>
     </nav>
+    
     <h1>Acceso</h1>
-    <form id="loginForm">
+    <form id="loginForm" action="/base/login" method="POST">
         <div>
             <label>Usuario: </label>
             <input type="text" id="userName" name="userName">
@@ -28,10 +30,9 @@
         <button type="submit">Acceso</button><br>
     </form>
 
-    <p id="message"></p>
+    <p id="message"><%= error %></p>
 
     <a href="/base/register">Crear Cuenta</a>
-    <script src="/js/login.js"></script>
 </body>
 
 </html>
