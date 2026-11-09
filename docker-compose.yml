@@ -1,7 +1,7 @@
 version: '3'
 services:
   #NODE Service "APP"
-  app:
+  app1:
     image: node:22-alpine
     tty: true
     working_dir: /app
@@ -10,16 +10,28 @@ services:
       - /app/node_modules
     ports:
       - 3000:3000
-    command: sh -c "npm install && npm install express-session && npm install socket.io && npm run dev"
+    command: sh -c "npm install && npm install express-session && npm install socket.io && npm install connect-mongo && npm run dev"
+
+  app2:
+    image: node:22-alpine
+    tty: true
+    working_dir: /app
+    volumes:
+      - ./app:/app
+      - /app/node_modules
+    command: sh -c "npm install && npm install express-session && npm install socket.io && npm install connect-mongo && npm run dev"
 
   web:
-  # nginx
-    image: nginx:latest
-    container_name: web-compose
+    # nginx
+    image: nginx:alpine
+    container_name: chatia-nginx
     ports:
-      - "8888:80"
+      - "8080:80"
     volumes:
-      - ./web:/usr/share/nginx/html
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - app1
+      - app2
     restart: unless-stopped
 
   mongo:
@@ -40,7 +52,7 @@ services:
     container_name: chatia-mongo-express
     restart: unless-stopped
     ports:
-      - "8081:8081"
+      - "8082:8082"
     environment:
       ME_CONFIG_MONGODB_ADMINUSERNAME: admin
       ME_CONFIG_MONGODB_ADMINPASSWORD: admin123
