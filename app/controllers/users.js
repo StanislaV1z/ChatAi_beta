@@ -1,11 +1,14 @@
 import User from '../models/User.js';
+import bcrypt from 'bcrypt';
 
-export const createUser = (req, res, next)=>{  
+export const createUser = async (req, res, next) => {  
     const { userName, password } = req.body;
     if (!userName || !password) {
         return res.json({ error: 'Rellena todos los campos' });
     }
-    req.user = new User({ userName, password });
+    const hashedPassword = await bcrypt.hash(password, 10);
+
+    req.user = new User({ userName, password: hashedPassword });
     req.user.userId = req.user._id.toString();
     return next();
 };
@@ -39,11 +42,18 @@ export const login = async (req, res, next) => {
         return res.json({ error: 'Rellena todos los campos' });
     }
 
-    const user = await User.findOne({ userName, password });
+    const user = await User.findOne({ userName });
 
     if (!user) {
         return res.json({error: 'Usuario o contraseña incorrectos'});
     }
+
+    const passwordMatch = await bcrypt.compare(password, user.password);
+
+    if (!passwordMatch) {
+        return res.json({ error: 'Usuario o contraseña incorrectos' });
+    }
+    
     req.user = user;
     return next();
 };

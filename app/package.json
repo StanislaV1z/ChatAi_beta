@@ -8,6 +8,7 @@
     "dev": "nodemon ./app.js"
   },
   "dependencies": {
+    "bcrypt": "^6.0.0",
     "body-parser": "^1.18.3",
     "debug": "~2.6.9",
     "ejs": "7.0.1",
