@@ -2,12 +2,38 @@ const sendbutton = document.getElementById("sendButton");
 const messagesDiv = document.getElementById("messagesDiv");
 const messageinput = document.getElementById("message-input");
 const iaCheck = document.getElementById("ia-checkbox");
+const botStatus = document.getElementById("botStatus");
+const botError = document.getElementById("botError");
+const myUserId = document.body.dataset.userId;
 
 const roomId = new URLSearchParams(location.search).get("room");
 
 if (!roomId) {
     window.location.href = "/base/chats";
 }
+
+window.socket.on("connect", function(){
+    window.socket.emit("joinRoom", roomId);
+});
+
+window.socket.on("newMessage", function(){
+    getMessages();
+});
+
+window.socket.on("botTyping", function(isTyping){
+    if (isTyping){
+        botStatus.textContent = "La IA esta escribiendo...";
+    } else {
+        botStatus.textContent = "";
+    }
+});
+
+window.socket.on("botError", function(message){
+    botError.textContent = message;
+    setTimeout(function(){
+        botError.textContent = "";
+    }, 5000);
+});
 
 async function getMessages() {
     const response = await fetch("/messages/" + roomId);
@@ -19,6 +45,16 @@ async function getMessages() {
 
     for (let i = 0; i < messages.length; i++) {
         const div = document.createElement("div");
+        div.classList.add("msg");
+        
+        if (messages[i].type == "AI"){
+            div.classList.add("msg-ia");
+        } else if(messages[i].userId == myUserId){
+            div.classList.add("msg-own");
+        } else{
+            div.classList.add("msg-other");
+        }
+
         const p = document.createElement("p");
 
         p.textContent = messages[i].userName + ": " + messages[i].message;
@@ -37,25 +73,23 @@ async function sendMessage() {
         return;
     } 
 
-    let type = "human";
-    if (iaCheck.checked) {
-        type = "IA";
+    sendbutton.disabled = true;
+    botError.textContent = "";
+
+    try{
+        await fetch("/messages/" + roomId, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ message: text, askAI: iaCheck.checked })
+        });
+    } finally {
+        sendbutton.disabled = false;
     }
-
-    const data = {
-        message: text,
-        chanelID: roomId
-    };
-    //window.socket.emit("sendMessage", data);
-
-    const response = await fetch("/messages/" + roomId, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: text, type: type })
-    });
 
     messageinput.value = "";
     iaCheck.checked = false;
+
+    window.socket.emit("sendMessage", {chanelID: roomId });
 
     getMessages();
 }
