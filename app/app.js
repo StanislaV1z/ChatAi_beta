@@ -1,7 +1,8 @@
 import express from 'express';
 import path from 'path';
-import baseRouter from './routes/base.js'; 
+import baseRouter from './routes/base.js';
 import mongoose from 'mongoose';
+import MongoStore from 'connect-mongo';
 import session from 'express-session';
 import messagesRouter from './routes/messages.js';
 import registerRouter from './routes/register.js';
@@ -14,6 +15,9 @@ import { Server } from 'socket.io';
 //creamos una aplicación de tipo "express"
 var app = express();
 
+const MONGO_URI = 'mongodb://admin:admin123@mongo:27017/chatai?authSource=admin';
+
+
 // сonfiguración ejs
 app.set('view engine', 'ejs');
 app.set('views', path.resolve('views'));
@@ -24,27 +28,48 @@ app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 app.use(express.static('public'));
 
+mongoose.connect(MONGO_URI)
+    .then(() => console.log('Database Online MongoDB'))
+    .catch((err) => console.error('ERROR connecting to Database:', err));
+
 //session middleware
 const oneDay = 1000 * 60 * 60 * 24;
 const sessionMiddleware = session({
-  secret: "thisismysecrctekeyfhrgfgrfrty84fwir767",
-  cookie: { maxAge: oneDay, secure: false },
-  resave: false,
-  saveUninitialized: false
+    secret: "thisismysecrctekeyfhrgfgrfrty84fwir767",
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+        maxAge: oneDay,
+        secure: false
+    },
+    store: MongoStore.create({
+        mongoUrl: MONGO_URI,
+        collectionName: 'sessions',
+        ttl: oneDay
+    })
 });
 
 app.use(sessionMiddleware);
 
 // logged user o null
 app.use((req, res, next) => {
-  res.locals.userName = req.session.userName || null;
-  next();
+    res.locals.userName = req.session.userName || null;
+    next();
+});
+
+
+app.use(sessionMiddleware);
+
+// logged user o null
+app.use((req, res, next) => {
+    res.locals.userName = req.session.userName || null;
+    next();
 });
 //Asociamos a http://localhost/base los comportamiento de las URLS, definidas en el archivo 'routes/base'
-app.use('/base',baseRouter);
+app.use('/base', baseRouter);
 
 app.get('/', (req, res) => {
-  res.redirect('/base/menu');
+    res.redirect('/base/menu');
 });
 
 // Router de mensajes
@@ -55,19 +80,11 @@ app.use('/base', loginRouter);
 
 // control por si falla algun controller
 app.use(function(err, req, res, next) {
-  console.log(err);
-  res.send("Error: " + err.message);
+    console.log(err);
+    res.send("Error: " + err.message);
 });
 
 //Hacemos que nuestra aplciación escuche a traves del puerto 3000
-mongoose.connect(
-  `mongodb://admin:admin123@mongo:27017/chatai?authSource=admin`,
-  { useCreateIndex: true, useUnifiedTopology: true, useNewUrlParser: true },
-  (err, res) => {
-    if (err) console.log(`ERROR: connecting to Database.  ${err}`);
-    else console.log(`Database Online`);
-  }
-);
 
 const server = createServer(app);
 const io = new Server(server);
@@ -82,19 +99,18 @@ io.on("connection", (socket) => {
         msg: `Bienvenido ${userName}, te has conectado correctamente`
     });
 
-    socket.on("joinRoom", async (chanelID) => {
-      const room = await chat.findOne({ chanelID: chanelID, members: socket.request.session.userId });
-      if (room){
-        socket.join(chanelID);
-      }
+    socket.on("joinRoom", async(chanelID) => {
+        const room = await chat.findOne({ chanelID: chanelID, members: socket.request.session.userId });
+        if (room) {
+            socket.join(chanelID);
+        }
     });
 
     socket.on("sendMessage", (data) => {
-      socket.to(data.chanelID).emit("newMessage");
+        socket.to(data.chanelID).emit("newMessage");
     });
 });
 
 server.listen(3000, () => {
     console.log("Example app listening on port 3000!");
 });
-

@@ -15,17 +15,25 @@ export const createUser = async (req, res, next) => {
 
 
 export const existsUser = async (req, res, next) => {
-    const exists = await User.findOne({ userName: req.user.userName });
-    if (exists) {
-        return res.json({error: `El usuario #${req.user.userName} ya existe` });
+    try {
+        const exists = await User.findOne({ userName: req.user.userName });
+        if (exists) {
+            return res.json({ error: `El usuario #${req.user.userName} ya existe` });
+        }
+        return next();
+    } catch (error) {
+        return res.json({ error: 'Error al verificar el usuario' });
     }
-    return next();
 };
 
 // save in db
 export const saveUser = async (req, res, next) => {
-    await req.user.save();
-    return next();
+    try {
+        await req.user.save();
+        return next();
+    } catch (error) {
+        return res.json({ error: 'Error al guardar el usuario en la base de datos' });
+    }
 };
 
 export const sendRegister = (req, res) => {
