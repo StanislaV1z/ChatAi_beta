@@ -28,6 +28,11 @@ app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 app.use(express.static('public'));
 
+// Comprobación de estado de salud del sistema healthcheck
+app.get('/health', (req, res) => {
+  res.status(200).send('ok');
+});
+
 mongoose.connect(MONGO_URI)
     .then(() => console.log('Database Online MongoDB'))
     .catch((err) => console.error('ERROR connecting to Database:', err));
@@ -54,18 +59,10 @@ app.use(sessionMiddleware);
 // logged user o null
 app.use((req, res, next) => {
     res.locals.userName = req.session.userName || null;
-    next();
-});
-
-
-app.use(sessionMiddleware);
-
-// logged user o null
-app.use((req, res, next) => {
-    res.locals.userName = req.session.userName || null;
     res.locals.userId = req.session.userId || null;
     next();
 });
+
 //Asociamos a http://localhost/base los comportamiento de las URLS, definidas en el archivo 'routes/base'
 app.use('/base', baseRouter);
 
