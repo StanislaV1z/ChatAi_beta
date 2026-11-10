@@ -59,6 +59,7 @@ app.use(sessionMiddleware);
 // logged user o null
 app.use((req, res, next) => {
     res.locals.userName = req.session.userName || null;
+    res.locals.userId = req.session.userId || null;
     next();
 });
 
@@ -85,6 +86,7 @@ app.use(function(err, req, res, next) {
 
 const server = createServer(app);
 const io = new Server(server);
+app.set("io", io);
 io.engine.use(sessionMiddleware);
 
 io.on("connection", (socket) => {
