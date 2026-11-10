@@ -1,0 +1,23 @@
+stages:
+  - check
+  - deploy
+
+check_code:
+  stage: check
+  image: node:22-alpine
+  script:
+    - cd app
+    - npm install
+    - node --check app.js
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == "test" || $CI_COMMIT_BRANCH == "main"
+
+deploy_prod:
+  stage: deploy
+  script:
+    - docker compose down
+    - docker compose up -d --build
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+      when: manual
