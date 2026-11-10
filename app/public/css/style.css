@@ -84,3 +84,10 @@ body {
     color: inherit;
     padding: 5px;
 }
+
+.msg { width: fit-content; max-width: 70%; padding: 8px 12px; border-radius: 10px; margin: 6px 0; }
+.msg-own { margin-left: auto; background: #dcf8c6; }
+.msg-other { margin-right: auto; background: #eeeeee; }
+.msg-ia { margin-right: auto; background: #dbe8ff; border-left: 4px solid #4a7bd8; }
+.bot-status { font-style: italic; color: #666; min-height: 1.4em; }
+.bot-error { color: #b00020; min-height: 1.4em; }
