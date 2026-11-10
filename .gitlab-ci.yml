@@ -1,0 +1,20 @@
+stages:
+  - check
+  - deploy
+
+check_code:
+  stage: check
+  image: node:22-alpine
+  script:
+    - cd app
+    - npm install
+    - node --check app.js
+    
+deploy_prod:
+  stage: deploy
+  script:
+    - docker compose down
+    - docker compose up -d --build
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+      when: manual
