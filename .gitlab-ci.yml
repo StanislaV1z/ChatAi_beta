@@ -16,27 +16,25 @@ check_code:
 # deploy test
 deploy_test:
   stage: deploy
-  image: alpine:latest
-  before_script:
-    - apk add --no-cache openssh-client
-    - eval "$(ssh-agent -s)"
-    - chmod 400 "$SSH_PRIVATE_KEY"
-    - ssh-add "$SSH_PRIVATE_KEY"
+  tags:
+    - local
   script:
-    - ssh -o StrictHostKeyChecking=no "$DEPLOY_USER@$DEPLOY_HOST" "cd \"$DEPLOY_TEST_PATH\" && git pull origin test && docker compose up -d --build"
+    - cd "/home/a253022sk/Projecte ChatAI/projecte-test"
+    - git pull origin test
+    - docker compose up -d --build
   rules:
     - if: '$CI_COMMIT_BRANCH == "test"'
 
 # deploy main
 deploy_prod:
   stage: deploy
-  image: alpine:latest
-  before_script:
-    - apk add --no-cache openssh-client
-    - eval "$(ssh-agent -s)"
-    - chmod 400 "$SSH_PRIVATE_KEY"
-    - ssh-add "$SSH_PRIVATE_KEY"
+  tags:
+    - local
   script:
-    - ssh -o StrictHostKeyChecking=no "$DEPLOY_USER@$DEPLOY_HOST" "cd \"$DEPLOY_PATH\" && git pull origin main && docker compose up -d --build && sleep 5 && curl -f http://localhost:8080/health"
+    - cd "/home/a253022sk/Projecte ChatAI/projecte-chat-ai-abp"
+    - git pull origin main
+    - docker compose up -d --build
+    - sleep 3
+    - curl -fL http://localhost:8080
   rules:
     - if: '$CI_COMMIT_BRANCH == "main"'
