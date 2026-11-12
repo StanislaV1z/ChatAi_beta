@@ -1,11 +1,11 @@
 #!/bin/sh
 
-mkdir -p ~/backups
+mkdir -p /backups
 
 while true; do
-    docker exec chatia-mongo mongodump -u admin -p admin123 --authenticationDatabase admin --archive --gzip > ~/backups/backup_$(date +%F).gz
+    mongodump --host mongo --port 27017 -u "${MONGO_USER}" -p "${MONGO_PASS}" --authenticationDatabase admin --archive="/backups/backup_$(date +%Y-%m-%d).gz" --gzip
 
-    find ~/backups -mtime +7 -delete
+    find /backups -type f -mtime +7 -delete
 
     sleep 86400
 done
