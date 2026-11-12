@@ -15,7 +15,7 @@ import { Server } from 'socket.io';
 //creamos una aplicación de tipo "express"
 var app = express();
 
-const MONGO_URI = 'mongodb://admin:admin123@mongo:27017/chatai?authSource=admin';
+const MONGO_URI = process.env.MONGO_URI;
 
 
 // сonfiguración ejs
@@ -30,7 +30,11 @@ app.use(express.static('public'));
 
 // Comprobación de estado de salud del sistema healthcheck
 app.get('/health', (req, res) => {
-  res.status(200).send('ok');
+    if (mongoose.connection.readyState === 1) {
+        res.status(200).send('ok');
+    } else {
+        res.status(503).send('error');
+    }
 });
 
 mongoose.connect(MONGO_URI)
