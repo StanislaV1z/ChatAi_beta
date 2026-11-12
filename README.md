@@ -2,24 +2,50 @@
 
 Para crear la estructura inical de Node se utiliza el gestor de paquetes NPM `npm init`. Pero en nuestro caso ya daremos le proyecto con los archivos minimos necesarios (pachage.json i app.js).
 
-1. Arrancar el contendor de Node
+## 1. Arrancar y detener Docker
 
-`docker compose up -d`
+### Construir y arrancar en segundo plano
+docker compose up -d --build
 
-2. La primera vez, debereis de instalar las dependencias. Como estamos dentro de un contendor, debereis de ejecutar el siguiente comando dentro del contenedor **no en el terminal de vuestro host**
+### Ver estado de los contenedores
+docker compose ps
 
-`npm install`
+### Ver logs de la aplicación (app1 / app2)
+docker compose logs -f app1
 
-Esto creará una carpeta **node_modules** que **nunca deberemos de subir a git**. Por lo tanto es importante la utilización de `.gitignore` en los projectos de node.
+### Detener contenedores (conservando datos de MongoDB)
+docker compose down
 
-3. Inicializamos nuestro servidor de Node en modalidad desarrollador. De esta manera los cambios efectuados en el codigo se van renderizando automaticamente.
+## 2. Configuración inicial
 
-`npm run dev`
+Crea un archivo `.env` en la raíz del proyecto (no se sube a Git):
 
-4. Fijate bien en la consola para ver si hay errores de ejecución. Ten presente la necesidad de paquetes complementarios a la instalación inicial de NODE.
+```env
+# MongoDB
+MONGO_USER=admin
+MONGO_PASS=admin123
+MONGO_URI=mongodb://admin:admin123@mongo:27017/chatdb?authSource=admin
 
-`npm install express --save`
+# Mongo Express
+ME_USER=admin
+ME_PASS=admin123
 
-5. Busca en internet (no chatgpt) para que sirve el paquete "body-parser".
+# API Chatgpt
+GROQ_API_KEY=api_chat
+NGINX_PORT=8081
+PORT=3000
+```
 
-# 123
+### Acceso:
+
+ - Local: http://localhost:8080 / 8081 (user/server)
+
+ - Red local: http://ip_servidor:8080 / 8081 (user/server)
+
+## 3. Despliegue automático (GitLab Runner)
+
+Al hacer push o Merge Request a test o main, GitLab ejecuta .gitlab-ci.yml y despliega los cambios automáticamente
+
+```bash
+~/bin/gitlab-runner run
+```
