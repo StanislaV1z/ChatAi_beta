@@ -46,25 +46,44 @@ async function getMessages() {
     for (let i = 0; i < messages.length; i++) {
         const div = document.createElement("div");
         div.classList.add("msg");
-        
-        if (messages[i].type == "AI"){
+        if (messages[i].type == "IA"){
             div.classList.add("msg-ia");
-        } else if(messages[i].userId == myUserId){
+        } else if(messages[i].userID == myUserId){
             div.classList.add("msg-own");
         } else{
             div.classList.add("msg-other");
         }
 
         const p = document.createElement("p");
-
         p.textContent = messages[i].userName + ": " + messages[i].message;
-
         div.appendChild(p);
+
+        const time = document.createElement("span");
+        const messageDate = new Date(messages[i].Timestamp);
+        const today = new Date();
+
+        if (messageDate.toDateString() === today.toDateString()) {
+            time.textContent = messageDate.toLocaleTimeString('es-ES', {
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        } else {
+            time.textContent = messageDate.toLocaleDateString('es-ES') + ", " +
+                messageDate.toLocaleTimeString('es-ES', {
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+        }
+
+        time.classList.add("msg-time");
+
+        div.appendChild(time);
         messagesDiv.appendChild(div);
     }
 
     messagesDiv.scrollTop = messagesDiv.scrollHeight;
 }
+
 
 async function sendMessage() {
     const text = messageinput.value.trim();
