@@ -8,7 +8,10 @@ var messageSchema = new Schema({
     userName: String,
     message: String,
     type: String,
-    timeStamp: Date
+    Timestamp: {
+        type: Date,
+        default: Date.now
+    }
 });
 
 export default mongoose.model('Message', messageSchema);
