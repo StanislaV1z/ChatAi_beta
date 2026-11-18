@@ -39,7 +39,10 @@ app.get('/health', (req, res) => {
 
 mongoose.connect(MONGO_URI)
     .then(() => console.log('Database Online MongoDB'))
-    .catch((err) => console.error('ERROR connecting to Database:', err));
+    .catch((err) => {
+        console.error('ERROR connecting to Database:', err);
+        process.exit(1);
+    });
 
 //session middleware
 const oneDay = 1000 * 60 * 60 * 24;
@@ -83,7 +86,7 @@ app.use('/base', loginRouter);
 // control por si falla algun controller
 app.use(function(err, req, res, next) {
     console.log(err);
-    res.send("Error: " + err.message);
+    res.status(500).send("Error: " + err.message);
 });
 
 //Hacemos que nuestra aplciación escuche a traves del puerto 3000

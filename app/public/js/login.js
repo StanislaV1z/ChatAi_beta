@@ -33,7 +33,7 @@ loginForm.addEventListener('submit', async (e) => {
             window.location.href = '/base/menu';
         }
     } catch(err){
-        console.error('Error register', err);
+        console.error('Error login', err);
         if (message) {
             message.textContent = 'Error de conexión con el servidor';
             message.className = 'error';
