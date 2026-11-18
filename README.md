@@ -22,7 +22,7 @@ El proyecto utiliza Node.js, Express, Socket.IO y MongoDB. Nginx balancea el tr�
 - Docker y Docker Compose
 - Nginx
 - GitLab CI/CD
-- Groq API
+- AI API
 
 ## 3. Requisitos
 
@@ -31,7 +31,7 @@ Antes de empezar, necesitas:
 - Git
 - Docker
 - Docker Compose
-- Una API Key de Groq.
+- Una API Key de AI.
 
 ## 4. Descargar el proyecto
 
@@ -47,18 +47,18 @@ Crea un archivo `.env` en la raíz del proyecto:
 ```env
 # MongoDB
 MONGO_USER=admin
-MONGO_PASS=TU_PASSWORD
+MONGO_PASS=admin123
 MONGO_URI=mongodb://admin:TU_PASSWORD@mongo:27017/chatdb?authSource=admin
 
 # Mongo Express
-ME_USER=admin
-ME_PASS=TU_PASSWORD
+ME_USER=admin123
+ME_PASS=admin
 
-# API de IA
-GROQ_API_KEY=TU_API_KEY
+# API de AI
+GROQ_API_KEY=API_KEY
 
 # Puertos
-NGINX_PORT=8081
+NGINX_PORT=8080
 PORT=3000
 ```
 
@@ -146,7 +146,7 @@ Para comprobar el resultado:
 - `app/models/`: modelos de MongoDB.
 - `app/routes/`: rutas de la aplicación.
 - `app/public/`: archivos JavaScript y CSS del navegador.
-- `app/views/`: páginas EJS.
+- `app/views/`: páginas HTML(EJS).
 - `nginx/`: configuración del servidor Nginx.
 - `backups/`: ubicación de las copias de seguridad, si está configurada como carpeta compartida.
 - `docker-compose.yml`: configuración de los servicios Docker.
