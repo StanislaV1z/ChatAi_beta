@@ -13,9 +13,12 @@
         <a href="/base/menu">
             <img src="/imatges/icons/logo.png" width="40" height="40" alt="logo">
         </a>
-        <a href="/base/login">Login</a>
-        <a href="/base/register">Register</a>
-        <a href="/base/chat">Chats</a>
+        <% if (userId) { %>
+            <a href="/base/chats">Chats</a>
+        <% } else { %>
+            <a href="/base/login">Login</a>
+            <a href="/base/register">Register</a>
+        <% } %>
 
         <button id="themeButton" class="theme-button" type="button" aria-label="Canviar tema">
             <span class="material-icons" id="themeIcon">dark_mode</span>
@@ -28,12 +31,17 @@
                 </button>
 
                 <div class="dropdown-menu" id="dropdownMenu">
-                    <p><% if (userName) { %>
-                        @<strong><%= userName %></strong>
-                    <% } else { %>
-                        <strong>Guest</strong>
-                    <% } %></p>
-                <a href="/base/logout">Logout</a>
+                    <p>
+                        <% if (userName) { %>
+                            @<strong><%= userName %></strong>
+                        <% } else { %>
+                            <strong>Guest</strong>
+                        <% } %>
+                    </p>
+                
+                    <% if (userId) { %>
+                        <a href="/base/logout">Logout</a>
+                    <% } %>
                 </div>
             </div>
         </div>
@@ -42,44 +50,38 @@
     
     <main class="menu-content">
 
-        <div class="menu-heading">
-            <h1>Projecte ChatIA</h1>
-        </div>
-
         <div class="menu-grid">
 
-            <a href="/base/menu" class="nav-link">
-                <span class="material-icons">home</span>
-                <div>
-                    <h3>Menu</h3>
-                    <p>Torna a la pàgina principal</p>
-                </div>
-            </a>
-
-            <a href="/base/login" class="nav-link">
-                <span class="material-icons">login</span>
-                <div>
-                    <h3>Login</h3>
-                    <p>Accedeix al teu compte</p>
-                </div>
-            </a>
-
-            <a href="/base/register" class="nav-link">
-                <span class="material-icons">person_add</span>
-                <div>
-                    <h3>Register</h3>
-                    <p>Crea un compte nou</p>
-                </div>
-            </a>
-
-            <a href="/base/chats" class="nav-link">
-                <span class="material-icons">forum</span>
-                <div>
-                    <h3>Chats</h3>
-                    <p>Explora els teus chats</p>
-                </div>
-            </a>
-
+            <% if (userName) { %>
+        
+                <a href="/base/chats" class="nav-link">
+                    <span class="material-icons">forum</span>
+                    <div>
+                        <h3>Chats</h3>
+                        <p>Explora els teus chats</p>
+                    </div>
+                </a>
+        
+            <% } else { %>
+        
+                <a href="/base/login" class="nav-link">
+                    <span class="material-icons">login</span>
+                    <div>
+                        <h3>Login</h3>
+                        <p>Accedeix al teu compte</p>
+                    </div>
+                </a>
+        
+                <a href="/base/register" class="nav-link">
+                    <span class="material-icons">person_add</span>
+                    <div>
+                        <h3>Register</h3>
+                        <p>Crea un compte nou</p>
+                    </div>
+                </a>
+        
+            <% } %>
+        
         </div>
     </main>
 
