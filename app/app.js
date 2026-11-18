@@ -9,6 +9,7 @@ import registerRouter from './routes/register.js';
 import loginRouter from './routes/login.js';
 import chatsRouter from './routes/chats.js';
 import chat from './models/chat.js';
+import User from './models/User.js';
 import { createServer } from 'http';
 import { Server } from 'socket.io';
 
@@ -93,10 +94,17 @@ const io = new Server(server);
 app.set("io", io);
 io.engine.use(sessionMiddleware);
 
+const connectedUsers = {};
+
 io.on("connection", (socket) => {
     console.log("Nuevo cliente conectado");
 
     const userName = socket.request.session.userName;
+
+    if (userName) {
+        connectedUsers[socket.id] = userName;
+        io.emit("onlineUsers", [...new Set(Object.values(connectedUsers))]);
+    }
 
     socket.emit("connected", {
         msg: `Bienvenido ${userName}, te has conectado correctamente`
@@ -106,12 +114,30 @@ io.on("connection", (socket) => {
         const room = await chat.findOne({ chanelID: chanelID, members: socket.request.session.userId });
         if (room) {
             socket.join(chanelID);
+
+            const otherUserId = room.members.find(id => id.toString() !== socket.request.session.userId);
+            socket.emit("onlineUsers", [...new Set(Object.values(connectedUsers))]);
+            let partnerName = null;
+
+            if (otherUserId) {
+                const otherUser = await User.findById(otherUserId);
+                if (otherUser) partnerName = otherUser.userName;
+            }
+            socket.emit("roomInfo", {
+                partnerName: partnerName,
+                onlineUsers: [...new Set(Object.values(connectedUsers))]
+            });
         }
     });
-
     socket.on("sendMessage", (data) => {
         socket.to(data.chanelID).emit("newMessage");
     });
+
+    socket.on("disconnect", () => {
+        delete connectedUsers[socket.id];
+        io.emit("onlineUsers", [...new Set(Object.values(connectedUsers))]);
+    });
+
 });
 
 server.listen(3000, () => {
