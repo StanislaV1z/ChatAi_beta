@@ -1,3 +1,6 @@
-node_modules/
-logs/
+# backups
 backups/
+
+# logs
+logs/
+*.logbuilds/
