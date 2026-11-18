@@ -115,20 +115,21 @@ io.on("connection", (socket) => {
         if (room) {
             socket.join(chanelID);
 
-            const otherUserId = room.members.find(id => id.toString() !== socket.request.session.userId);
-            socket.emit("onlineUsers", [...new Set(Object.values(connectedUsers))]);
-            let partnerName = null;
+            const otherUserIds = room.members.filter(id => id.toString() !== socket.request.session.userId);
+            let roomMembers = [];
 
-            if (otherUserId) {
-                const otherUser = await User.findById(otherUserId);
-                if (otherUser) partnerName = otherUser.userName;
+            if (otherUserIds.length > 0) {
+                const otherUsers = await User.find({ _id: { $in: otherUserIds } });
+                roomMembers = otherUsers.map(u => u.userName);
             }
+
             socket.emit("roomInfo", {
-                partnerName: partnerName,
+                roomMembers: roomMembers,
                 onlineUsers: [...new Set(Object.values(connectedUsers))]
             });
         }
     });
+
     socket.on("sendMessage", (data) => {
         socket.to(data.chanelID).emit("newMessage");
     });

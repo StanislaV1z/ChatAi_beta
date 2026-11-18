@@ -7,8 +7,8 @@ const botError = document.getElementById("botError");
 const myUserId = document.body.dataset.userId;
 const usrstatus = document.getElementById("partnerStatus");
 
+let roomMembers = [];
 let onlineUsers = [];
-let partnerName = null;
 
 const roomId = new URLSearchParams(location.search).get("room");
 
@@ -44,22 +44,31 @@ window.socket.on("botError", function(message) {
 });
 
 async function usrStatus() {
-    if (!partnerName || !usrstatus) {
+    if (!usrstatus) return;
+
+    if (roomMembers.length === 0) {
+        usrstatus.textContent = "Només tu a la sala";
         return;
     }
 
-    if (onlineUsers.includes(partnerName)) {
-        usrstatus.textContent = partnerName + " - Online";
-    } else {
-        usrstatus.textContent = partnerName + " - Offline";
-    }
+    const statusList = roomMembers.map(member => {
+        return onlineUsers.includes(member) ? `online ${member}` : `offline ${member}`;
+    });
 
+    usrstatus.textContent = statusList.join(" | ");
 }
 window.socket.on("onlineUsers", function(users) {
     onlineUsers = users;
     usrStatus();
 });
 
+window.socket.on("roomInfo", function(data) {
+    if (data.roomMembers) {
+        roomMembers = data.roomMembers;
+    }
+    onlineUsers = data.onlineUsers;
+    usrStatus();
+});
 
 async function getMessages() {
     const response = await fetch("/messages/" + roomId);
@@ -78,10 +87,6 @@ async function getMessages() {
             div.classList.add("msg-own");
         } else {
             div.classList.add("msg-other");
-            if (!partnerName) {
-                partnerName = messages[i].userName;
-                usrStatus();
-            }
         }
 
         const p = document.createElement("p");
@@ -153,4 +158,3 @@ messageinput.addEventListener("keydown", function(e) {
 });
 
 getMessages();
-setInterval(getMessages, 2000);
