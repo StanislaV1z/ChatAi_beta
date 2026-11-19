@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html>
+<html lang="ca">
 
 <head>
-    <title>Menu</title>
+    <title>Menú</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
     <link rel="stylesheet" href="/css/style.css">
@@ -13,9 +13,8 @@
         <a href="/base/menu">
             <img src="/imatges/icons/logo.png" width="40" height="40" alt="logo">
         </a>
-        <a href="/base/login">Login</a>
-        <a href="/base/register">Register</a>
-        <a href="/base/chat">Chats</a>
+        <a href="/base/login">Inici de sessió</a>
+        <a href="/base/register">Registre</a>
 
         <button id="themeButton" class="theme-button" type="button" aria-label="Canviar tema">
             <span class="material-icons" id="themeIcon">dark_mode</span>
@@ -28,12 +27,12 @@
                 </button>
 
                 <div class="dropdown-menu" id="dropdownMenu">
-                    <p><% if (userName) { %>
+                    <p><% if (userId) { %>
                         @<strong><%= userName %></strong>
                     <% } else { %>
-                        <strong>Guest</strong>
+                        <strong>Convidat</strong>
                     <% } %></p>
-                <a href="/base/logout">Logout</a>
+                <a href="/base/logout">Tancar sessió</a>
                 </div>
             </div>
         </div>
@@ -48,18 +47,10 @@
 
         <div class="menu-grid">
 
-            <a href="/base/menu" class="nav-link">
-                <span class="material-icons">home</span>
-                <div>
-                    <h3>Menu</h3>
-                    <p>Torna a la pàgina principal</p>
-                </div>
-            </a>
-
             <a href="/base/login" class="nav-link">
                 <span class="material-icons">login</span>
                 <div>
-                    <h3>Login</h3>
+                    <h3>Inici de sessió</h3>
                     <p>Accedeix al teu compte</p>
                 </div>
             </a>
@@ -67,7 +58,7 @@
             <a href="/base/register" class="nav-link">
                 <span class="material-icons">person_add</span>
                 <div>
-                    <h3>Register</h3>
+                    <h3>Registre</h3>
                     <p>Crea un compte nou</p>
                 </div>
             </a>

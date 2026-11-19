@@ -5,6 +5,10 @@ const iaCheck = document.getElementById("ia-checkbox");
 const botStatus = document.getElementById("botStatus");
 const botError = document.getElementById("botError");
 const myUserId = document.body.dataset.userId;
+const usrstatus = document.getElementById("partnerStatus");
+
+let roomMembers = [];
+let onlineUsers = [];
 
 const roomId = new URLSearchParams(location.search).get("room");
 
@@ -12,7 +16,11 @@ if (!roomId) {
     window.location.href = "/base/chats";
 }
 
-window.socket.on("connect", function(){
+if (window.socket.connected) {
+    window.socket.emit("joinRoom", roomId);
+}
+
+window.socket.on("connect", function() {
     window.socket.emit("joinRoom", roomId);
 });
 
@@ -33,6 +41,33 @@ window.socket.on("botError", function(message){
     setTimeout(function(){
         botError.textContent = "";
     }, 5000);
+});
+
+async function usrStatus() {
+    if (!usrstatus) return;
+
+    if (roomMembers.length === 0) {
+        usrstatus.textContent = "Només tu a la sala";
+        return;
+    }
+
+    const statusList = roomMembers.map(member => {
+        return onlineUsers.includes(member) ? `online ${member}` : `offline ${member}`;
+    });
+
+    usrstatus.textContent = statusList.join(" | ");
+}
+window.socket.on("onlineUsers", function(users) {
+    onlineUsers = users;
+    usrStatus();
+});
+
+window.socket.on("roomInfo", function(data) {
+    if (data.roomMembers) {
+        roomMembers = data.roomMembers;
+    }
+    onlineUsers = data.onlineUsers;
+    usrStatus();
 });
 
 async function getMessages() {
@@ -96,11 +131,13 @@ async function sendMessage() {
     botError.textContent = "";
 
     try{
-        await fetch("/messages/" + roomId, {
+        const response = await fetch("/messages/" + roomId, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ message: text, askAI: iaCheck.checked })
         });
+        
+        const result = await response.json();
     } finally {
         sendbutton.disabled = false;
     }

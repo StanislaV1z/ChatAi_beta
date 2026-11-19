@@ -32,7 +32,7 @@ ME_PASS=admin123
 
 # API Chatgpt
 GROQ_API_KEY=api_chat
-NGINX_PORT=8081
+NGINX_PORT=8080
 PORT=3000
 ```
 
