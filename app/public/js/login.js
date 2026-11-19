@@ -30,10 +30,10 @@ loginForm.addEventListener('submit', async (e) => {
                 message.className = 'error';
             }
         } else {
-            window.location.href = '/base/menu';
+            window.location.href = '/base/chats';
         }
     } catch(err){
-        console.error('Error register', err);
+        console.error('Error login', err);
         if (message) {
             message.textContent = 'Error de conexión con el servidor';
             message.className = 'error';
