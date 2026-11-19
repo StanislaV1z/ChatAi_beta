@@ -19,7 +19,7 @@
         <button id="themeButton" class="theme-button" type="button" aria-label="Canviar tema">
             <span class="material-icons" id="themeIcon">dark_mode</span>
         </button>
-        
+
         <div class="user-section">
             <div class="dropdown">
                 <button id="userButton">
@@ -27,12 +27,14 @@
                 </button>
 
                 <div class="dropdown-menu" id="dropdownMenu">
-                    <p><% if (userName) { %>
-                        @<strong><%= userName %></strong>
-                    <% } else { %>
-                        <strong>Guest</strong>
-                    <% } %></p>
-                <a href="/base/logout">Logout</a>
+                    <p>
+                        <% if (userName) { %>
+                            @<strong><%= userName %></strong>
+                            <% } else { %>
+                                <strong>Guest</strong>
+                                <% } %>
+                    </p>
+                    <a href="/base/logout">Logout</a>
                 </div>
             </div>
         </div>
@@ -44,6 +46,7 @@
             <div>
                 <h1>Sala de xat</h1>
                 <p>Conversa amb altres usuaris i amb la IA.</p>
+                <span id="partnerStatus">Offline</span>
             </div>
             <a href="/base/chat" class="back-link">Tornar a les sales</a>
         </div>
@@ -56,8 +59,7 @@
 
         <form name="chat-form" class="chat-form">
 
-            <input type="text" id="message-input" name="chat"
-                placeholder="Escriu un missatge...">
+            <input type="text" id="message-input" name="chat" placeholder="Escriu un missatge...">
 
             <div class="ai-option">
                 <input type="checkbox" id="ia-checkbox" name="ia-option" value="IA">
@@ -76,4 +78,5 @@
     <script src="/js/navbar.js" defer></script>
 
 </body>
+
 </html>
