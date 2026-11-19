@@ -11,9 +11,6 @@ function isAuthenticated(req, res, next) {
 }
 
 router.get('/menu', function (req, res) {
-    if (req.session.userId) {
-        return res.redirect('/base/chats');
-    }
     res.render('menu');
 });
 
@@ -22,9 +19,6 @@ router.get('/chat', isAuthenticated, function (req, res, next) {
 });
 
 router.get('/', function (req, res) {
-    if (req.session.userId) {
-        return res.redirect('/base/chats');
-    }
     res.render('menu');
 });
 
