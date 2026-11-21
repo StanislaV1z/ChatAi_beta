@@ -30,7 +30,7 @@ loginForm.addEventListener('submit', async (e) => {
                 message.className = 'error';
             }
         } else {
-            window.location.href = '/base/menu';
+            window.location.href = '/base/chats';
         }
     } catch(err){
         console.error('Error login', err);

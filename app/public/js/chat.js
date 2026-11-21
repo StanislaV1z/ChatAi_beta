@@ -5,6 +5,10 @@ const iaCheck = document.getElementById("ia-checkbox");
 const botStatus = document.getElementById("botStatus");
 const botError = document.getElementById("botError");
 const myUserId = document.body.dataset.userId;
+const usrstatus = document.getElementById("partnerStatus");
+
+let roomMembers = [];
+let onlineUsers = [];
 
 const roomId = new URLSearchParams(location.search).get("room");
 
@@ -12,27 +16,58 @@ if (!roomId) {
     window.location.href = "/base/chats";
 }
 
-window.socket.on("connect", function(){
+if (window.socket.connected) {
+    window.socket.emit("joinRoom", roomId);
+}
+
+window.socket.on("connect", function() {
     window.socket.emit("joinRoom", roomId);
 });
 
-window.socket.on("newMessage", function(){
+window.socket.on("newMessage", function() {
     getMessages();
 });
 
-window.socket.on("botTyping", function(isTyping){
-    if (isTyping){
+window.socket.on("botTyping", function(isTyping) {
+    if (isTyping) {
         botStatus.textContent = "La IA esta escribiendo...";
     } else {
         botStatus.textContent = "";
     }
 });
 
-window.socket.on("botError", function(message){
+window.socket.on("botError", function(message) {
     botError.textContent = message;
-    setTimeout(function(){
+    setTimeout(function() {
         botError.textContent = "";
     }, 5000);
+});
+
+async function usrStatus() {
+    if (!usrstatus) return;
+
+    if (roomMembers.length === 0) {
+        usrstatus.textContent = "Només tu a la sala";
+        return;
+    }
+
+    const statusList = roomMembers.map(member => {
+        return onlineUsers.includes(member) ? `online ${member}` : `offline ${member}`;
+    });
+
+    usrstatus.textContent = statusList.join(" | ");
+}
+window.socket.on("onlineUsers", function(users) {
+    onlineUsers = users;
+    usrStatus();
+});
+
+window.socket.on("roomInfo", function(data) {
+    if (data.roomMembers) {
+        roomMembers = data.roomMembers;
+    }
+    onlineUsers = data.onlineUsers;
+    usrStatus();
 });
 
 async function getMessages() {
@@ -46,11 +81,11 @@ async function getMessages() {
     for (let i = 0; i < messages.length; i++) {
         const div = document.createElement("div");
         div.classList.add("msg");
-        if (messages[i].type == "IA"){
+        if (messages[i].type == "IA") {
             div.classList.add("msg-ia");
-        } else if(messages[i].userID == myUserId){
+        } else if (messages[i].userID == myUserId) {
             div.classList.add("msg-own");
-        } else{
+        } else {
             div.classList.add("msg-other");
         }
 
@@ -88,19 +123,21 @@ async function getMessages() {
 async function sendMessage() {
     const text = messageinput.value.trim();
 
-    if (text == ""){
+    if (text == "") {
         return;
-    } 
+    }
 
     sendbutton.disabled = true;
     botError.textContent = "";
 
     try{
-        await fetch("/messages/" + roomId, {
+        const response = await fetch("/messages/" + roomId, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ message: text, askAI: iaCheck.checked })
         });
+        
+        const result = await response.json();
     } finally {
         sendbutton.disabled = false;
     }
@@ -108,7 +145,7 @@ async function sendMessage() {
     messageinput.value = "";
     iaCheck.checked = false;
 
-    window.socket.emit("sendMessage", {chanelID: roomId });
+    window.socket.emit("sendMessage", { chanelID: roomId });
 
     getMessages();
 }
@@ -123,4 +160,3 @@ messageinput.addEventListener("keydown", function(e) {
 });
 
 getMessages();
-setInterval(getMessages, 2000);

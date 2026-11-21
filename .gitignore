@@ -1,6 +1,7 @@
-# backups
 backups/
 
-# logs
 logs/
+
 *.logbuilds/
+
+builds/
