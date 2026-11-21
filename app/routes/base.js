@@ -3,9 +3,9 @@ import chat from '../models/chat.js';
 
 const router = express.Router();
 
-function isAuthenticated(req, res, next){
-    if (req.session.userId){
-        next()
+function isAuthenticated(req, res, next) {
+    if (req.session.userId) {
+        next();
     } else {
         res.redirect('/base/login');
     }
@@ -36,7 +36,7 @@ router.get('/', function (req, res) {
     res.render('menu');
 });
 
-router.get('/chats', isAuthenticated, function(req, res) {
+router.get('/chats', isAuthenticated, function (req, res) {
     res.render('chats');
 });
 
@@ -45,4 +45,3 @@ router.get('/test-session', (req, res) => {
 });
 
 export default router;
-

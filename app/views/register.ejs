@@ -1,11 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="ca">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Register</title>
+    <title>Registre</title>
     <link rel="stylesheet" href="/css/style.css">
     <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
     <script src="/js/register.js" defer></script>
@@ -17,7 +16,7 @@
         <a href="/base/menu">
             <img src="/imatges/icons/logo.png" width="40" height="40" alt="logo">
         </a>
-        <a href="/base/login">Login</a>
+        <a href="/base/login">Inici de sessió</a>
 
         <button id="themeButton" class="theme-button" type="button" aria-label="Canviar tema">
             <span class="material-icons" id="themeIcon">dark_mode</span>
@@ -46,18 +45,18 @@
                 </div>
 
                 <div class="auth-field">
-                    <label for="confirmPass">Confirma contrasenya</label>
+                    <label for="confirmPass">Confirma la contrasenya</label>
                     <input type="password" id="confirmPass" name="confirmPass" placeholder="Repeteix la contrasenya">
                 </div>
 
-                <button type="submit" class="auth-button">Registrar-se</button>
+                <button type="submit" class="auth-button">Registra't</button>
 
             </form>
 
             <p id="message" class="auth-message"><%= error %></p>
 
             <div class="auth-footer">
-                ¿Ja tens un compte?
+                Ja tens un compte?
                 <a href="/base/login">Inicia sessió</a>
             </div>
 

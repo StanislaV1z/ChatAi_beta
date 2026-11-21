@@ -1,7 +1,13 @@
-import dotenv from 'dotenv';
+function sleep(ms) {
+    return new Promise(resolve => setTimeout(resolve, ms));
+}
 
 export const askBot = async (question) => {
     const maxAttempts = 4;
+
+    if (!process.env.GROQ_API_KEY) {
+        throw new Error("Falta configurar api key");
+    }
 
     for (let attempt = 1; attempt <= maxAttempts; attempt++) {
         const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
@@ -14,7 +20,7 @@ export const askBot = async (question) => {
             body: JSON.stringify({
                 model: "openai/gpt-oss-120b",
                 messages: [
-                    { role: "system", content: "Eres un asistente dentro de un chat de grupo. Responde de forma breve y clara." },
+                    { role: "system",content: "Eres un asistente de inteligencia artificial dentro de un chat de grupo. Sigue estas reglas: responde de forma breve, clara y natural;utiliza el mismo idioma que el usuario; responde directamente a las preguntas; si no sabes algo, no inventes información; utiliza un tono amable y respetuoso."},
                     { role: "user", content: question }
                 ]
             })
