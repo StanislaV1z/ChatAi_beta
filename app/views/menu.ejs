@@ -13,12 +13,8 @@
         <a href="/base/menu">
             <img src="/imatges/icons/logo.png" width="40" height="40" alt="logo">
         </a>
-        <% if (userId) { %>
-            <a href="/base/chats">Xats</a>
-        <% } else { %>
-            <a href="/base/login">Inici de sessió</a>
-            <a href="/base/register">Registre</a>
-        <% } %>
+        <a href="/base/login">Inici de sessió</a>
+        <a href="/base/register">Registre</a>
 
         <button id="themeButton" class="theme-button" type="button" aria-label="Canviar tema">
             <span class="material-icons" id="themeIcon">dark_mode</span>
@@ -31,6 +27,14 @@
                 </button>
 
                 <div class="dropdown-menu" id="dropdownMenu">
+<<<<<<< app/views/menu.ejs
+                    <p><% if (userId) { %>
+                        @<strong><%= userName %></strong>
+                    <% } else { %>
+                        <strong>Convidat</strong>
+                    <% } %></p>
+                <a href="/base/logout">Tancar sessió</a>
+=======
                     <p>
                         <% if (userId) { %>
                             @<strong><%= userName %></strong>
@@ -42,6 +46,7 @@
                     <% if (userId) { %>
                         <a href="/base/logout">Tancar sessió</a>
                     <% } %>
+>>>>>>> app/views/menu.ejs
                 </div>
             </div>
         </div>
@@ -51,6 +56,32 @@
 
         <div class="menu-grid">
 
+<<<<<<< app/views/menu.ejs
+            <a href="/base/login" class="nav-link">
+                <span class="material-icons">login</span>
+                <div>
+                    <h3>Inici de sessió</h3>
+                    <p>Accedeix al teu compte</p>
+                </div>
+            </a>
+
+            <a href="/base/register" class="nav-link">
+                <span class="material-icons">person_add</span>
+                <div>
+                    <h3>Registre</h3>
+                    <p>Crea un compte nou</p>
+                </div>
+            </a>
+
+            <a href="/base/chats" class="nav-link">
+                <span class="material-icons">forum</span>
+                <div>
+                    <h3>Chats</h3>
+                    <p>Explora els teus chats</p>
+                </div>
+            </a>
+
+=======
             <% if (userId) { %>
         
                 <a href="/base/chats" class="nav-link">
@@ -81,6 +112,7 @@
         
             <% } %>
         
+>>>>>>> app/views/menu.ejs
         </div>
     </main>
 

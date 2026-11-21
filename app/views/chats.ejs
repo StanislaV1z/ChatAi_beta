@@ -15,8 +15,6 @@
         <a href="/base/menu">
             <img src="/imatges/icons/logo.png" width="40" height="40" alt="logo">
         </a>
-        <a href="/base/menu">Inici</a>
-        <a href="/base/chat">Xat</a>
 
         <button id="themeButton" class="theme-button" type="button" aria-label="Canviar tema">
             <span class="material-icons" id="themeIcon">dark_mode</span>
@@ -42,32 +40,33 @@
 
     <main class="rooms-container">
 
-        <div class="rooms-heading">
-            <h1>Sales de xat</h1>
-            <p>Tria una sala o crea una nova conversa.</p>
-        </div>
-
         <section class="room-card">
-
             <div class="room-card-heading">
                 <span class="material-icons">forum</span>
                 <div>
-                    <h2>Entrar en una sala</h2>
-                    <p>Selecciona una de les sales disponibles.</p>
+                    <h2>Sales disponibles</h2>
+                    <p>Selecciona una sala per entrar-hi.</p>
                 </div>
             </div>
-
+        
             <div class="selectRoom">
                 <label for="selectChat">Sales disponibles</label>
-                <select id="selectChat"></select>
-                <button type="button" id="enterRoomBtn">Entrar a la sala</button>
+                <div id="roomsList" class="rooms-grid"></div>
+        
+                <div class="password-field" id="joinPasswordContainer" hidden>
+                    <label for="joinRoomPassword">Contrasenya de la sala</label>
+                    <div class="password-input">
+                        <input type="password" id="joinRoomPassword" placeholder="Introdueix la contrasenya">
+                        <button type="button" id="showJoinPassword" class="password-toggle">
+                            <span class="material-icons">visibility</span>
+                        </button>
+                    </div>
+                </div>
             </div>
-
         </section>
-
+        
         <div class="rooms-actions">
-
-            <section class="room-card">
+            <section class="rooms-panel">
                 <div class="room-card-heading">
                     <span class="material-icons">add_circle_outline</span>
                     <div>
@@ -75,35 +74,37 @@
                         <p>Inicia una nova conversa.</p>
                     </div>
                 </div>
-
+        
                 <div class="createRoom">
                     <label for="newRoomInput">Nom de la sala</label>
                     <input type="text" id="newRoomInput" placeholder="Escriu el nom de la sala">
+        
+                    <label for="roomVisibility">Tipus de sala</label>
+                    <select id="roomVisibility">
+                        <option value="public">Publica</option>
+                        <option value="private">Privada</option>
+                    </select>
+        
+                    <div class="password-field" id="createPasswordContainer" hidden>
+                        <label for="createRoomPassword">Contrasenya</label>
+                        <div class="password-input">
+                            <input type="password" id="createRoomPassword" placeholder="Escriu una contrasenya">
+                            <button type="button" id="showCreatePassword" class="password-toggle">
+                                <span class="material-icons">visibility</span>
+                            </button>
+                        </div>
+                    </div>
+        
                     <button type="button" id="createRoomBtn">Crear sala</button>
                 </div>
             </section>
-
-            <section class="room-card">
-                <div class="room-card-heading">
-                    <span class="material-icons">vpn_key</span>
-                    <div>
-                        <h2>Unir-se a una sala</h2>
-                        <p>Entra amb un codi d'invitació.</p>
-                    </div>
-                </div>
-
-                <div class="joinRoom">
-                    <label for="joinRoomInput">Codi de la sala</label>
-                    <input type="text" id="joinRoomInput" placeholder="Escriu el codi de la sala">
-                    <button type="button" id="joinRoomBtn">Unir-se</button>
-                </div>
-            </section>
-
         </div>
 
     </main>
 
-    <script src="/js/Rooms.js"></script>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/js/socket.js"></script>
+    <script type="module" src="/js/Rooms.js"></script>
     <script src="/js/navbar.js" defer></script>
 </body>
 

@@ -130,12 +130,14 @@ async function sendMessage() {
     sendbutton.disabled = true;
     botError.textContent = "";
 
-    try {
-        await fetch("/messages/" + roomId, {
+    try{
+        const response = await fetch("/messages/" + roomId, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ message: text, askAI: iaCheck.checked })
         });
+        
+        const result = await response.json();
     } finally {
         sendbutton.disabled = false;
     }

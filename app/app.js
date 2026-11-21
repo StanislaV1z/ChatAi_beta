@@ -142,6 +142,9 @@ io.on("connection", (socket) => {
         io.emit("onlineUsers", [...new Set(Object.values(connectedUsers))]);
     });
 
+    socket.on("newRoom", () => {
+        io.emit("roomCreated");
+    });
 });
 
 server.listen(3000, () => {
