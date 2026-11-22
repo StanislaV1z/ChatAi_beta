@@ -7,7 +7,7 @@ function isAuthenticated(req, res, next){
     if(req.session.userId){
         next();
     } else{
-        res.json({error: "No autoritzat"});
+        res.json({ error: "No tens autorització" });
     }
 }
 

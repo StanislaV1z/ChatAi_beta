@@ -10,7 +10,7 @@ registerForm.addEventListener('submit', async function (e) {
 
     if (userName === '' || password === '' || confirmPass === '') {
         if(message){
-            message.textContent = 'Rellena todos los campos';
+            message.textContent = 'Omple tots els camps';
             message.className = 'error';  
         }
         return;
@@ -18,7 +18,7 @@ registerForm.addEventListener('submit', async function (e) {
     
     if (password !== confirmPass) {
         if(message){
-            message.textContent = 'Las contraseñas no coinciden';
+            message.textContent = 'Les contrasenyes no coincideixen';
             message.className = 'error';
         }
         return;
@@ -50,7 +50,7 @@ registerForm.addEventListener('submit', async function (e) {
     } catch(err){
         console.error('Error register', err);
         if (message) {
-            message.textContent = 'Error de conexión con el servidor';
+            message.textContent = 'Error de connexió amb el servidor';
             message.className = 'error';
         }
     }

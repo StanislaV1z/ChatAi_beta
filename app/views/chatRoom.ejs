@@ -31,10 +31,10 @@
                         <% if (userName) { %>
                             @<strong><%= userName %></strong>
                             <% } else { %>
-                                <strong>Guest</strong>
+                                <strong>Convidat</strong>
                                 <% } %>
                     </p>
-                    <a href="/base/logout">Logout</a>
+                    <a href="/base/logout">Tancar sessió</a>
                 </div>
             </div>
         </div>
@@ -46,7 +46,7 @@
             <div>
                 <h1>Sala de xat</h1>
                 <p>Conversa amb altres usuaris i amb la IA.</p>
-                <span id="partnerStatus">Offline</span>
+                <span id="partnerStatus">Fora de línia</span>
             </div>
             <a href="/base/chat" class="back-link">Tornar a les sales</a>
         </div>
@@ -78,5 +78,4 @@
     <script src="/js/navbar.js" defer></script>
 
 </body>
-
 </html>

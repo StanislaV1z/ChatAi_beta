@@ -13,23 +13,22 @@ import User from './models/User.js';
 import { createServer } from 'http';
 import { Server } from 'socket.io';
 
-//creamos una aplicación de tipo "express"
+// create an express application
 var app = express();
 
 const MONGO_URI = process.env.MONGO_URI;
 
-
-// сonfiguración ejs
+// ejs configuration
 app.set('view engine', 'ejs');
 app.set('views', path.resolve('views'));
 
-//Gestiona las peticiones HTTP para que los valores de fonularios se puedan acceder a traves de req.body
+// parse form data into req.body
 app.use(express.urlencoded({ extended: true }));
-//Acceso a la carpeta public directamente desde el navegador
+// serve public static files
 app.use(express.json());
 app.use(express.static('public'));
 
-// Comprobación de estado de salud del sistema healthcheck
+// system health check
 app.get('/health', (req, res) => {
     if (mongoose.connection.readyState === 1) {
         res.status(200).send('ok');
@@ -71,26 +70,26 @@ app.use((req, res, next) => {
     next();
 });
 
-//Asociamos a http://localhost/base los comportamiento de las URLS, definidas en el archivo 'routes/base'
+// register routes under /base
 app.use('/base', baseRouter);
 
 app.get('/', (req, res) => {
     res.redirect('/base/menu');
 });
 
-// Router de mensajes
+// router de mensajes
 app.use('/messages', messagesRouter);
 app.use('/chats', chatsRouter);
 app.use('/base', registerRouter);
 app.use('/base', loginRouter);
 
-// control por si falla algun controller
+// handle controller errors
 app.use(function(err, req, res, next) {
     console.log(err);
     res.status(500).send("Error: " + err.message);
 });
 
-//Hacemos que nuestra aplciación escuche a traves del puerto 3000
+// start the server on port 3000
 
 const server = createServer(app);
 const io = new Server(server);
