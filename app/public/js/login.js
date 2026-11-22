@@ -9,7 +9,7 @@ loginForm.addEventListener('submit', async (e) => {
 
     if (userName === '' || password === '') {
         if (message){
-            message.textContent = 'Rellena todos los campos';
+            message.textContent = 'Omple tots els camps';
             message.className = 'error';
         }
         return;
@@ -35,7 +35,7 @@ loginForm.addEventListener('submit', async (e) => {
     } catch(err){
         console.error('Error login', err);
         if (message) {
-            message.textContent = 'Error de conexión con el servidor';
+            message.textContent = 'Error de connexió amb el servidor';
             message.className = 'error';
         }
     }

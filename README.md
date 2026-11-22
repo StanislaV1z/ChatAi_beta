@@ -1,153 +1,157 @@
-# ChatAI
+# ChatIA
 
-Aplicación web de chat en tiempo real con salas privadas y asistencia de inteligencia artificial.
+Aplicació web de xat en temps real amb sales públiques i privades i assistència d'intel·ligència artificial.
 
-## 1. ¿Cómo funciona el proyecto?
+## 1. Com funciona el projecte?
 
-ChatAI permite a los usuarios:
+ChatIA permet als usuaris:
 
-- Registrarse e iniciar sesión.
-- Crear y participar en salas públicas o privadas con contraseña.
-- Enviar y recibir mensajes en tiempo real.
-- Utilizar la IA para obtener respuestas dentro del chat.
+- Registrar-se i iniciar sessió.
+- Crear i participar en sales públiques o privades amb contrasenya.
+- Enviar i rebre missatges en temps real.
+- Utilitzar la IA per obtenir respostes dins del xat.
 
-El proyecto utiliza Node.js, Express, Socket.IO y MongoDB. Nginx balancea el tráfico entre `app1` y `app2`.
+El projecte utilitza Node.js, Express, Socket.IO i MongoDB. Nginx distribueix el trànsit entre els dos servidors de l'aplicació (`app1` i `app2`).
 
-## 2. Tecnologías utilizadas
+## 2. Tecnologies utilitzades
 
-- Node.js y Express
-- MongoDB y Mongoose
+- Node.js i Express
+- MongoDB i Mongoose
 - Socket.IO
-- EJS, HTML, CSS y JavaScript
-- Docker y Docker Compose
+- EJS, HTML, CSS i JavaScript
+- Docker i Docker Compose
 - Nginx
 - GitLab CI/CD
-- AI API
+- API d'IA
 
-## 3. Requisitos
+## 3. Requisits
 
-Antes de empezar, necesitas:
+Abans de començar, necessites:
 
 - Git
 - Docker
 - Docker Compose
-- Una API Key de AI.
+- Una clau API de Groq
 
-## 4. Descargar el proyecto
+## 4. Descarregar el projecte
 
 ```bash
-git clone URL_DEL_REPOSITORIO
+git clone URL_DEL_REPOSITORI
 cd projecte-chat-ai-abp
 ```
 
-## 5. Configurar el archivo `.env`
+## 5. Configurar el fitxer `.env`
 
-Crea un archivo `.env` en la raíz del proyecto:
+Crea un fitxer `.env` a l'arrel del projecte:
 
 ```env
 # MongoDB
 MONGO_USER=admin
 MONGO_PASS=admin123
-MONGO_URI=mongodb://admin:TU_PASSWORD@mongo:27017/chatdb?authSource=admin
+MONGO_URI=mongodb://admin:admin123@mongo:27017/chatai?authSource=admin
 
-# Mongo Express
-ME_USER=admin123
-ME_PASS=admin
-
-# API de AI
-GROQ_API_KEY=API_KEY
-
-# Puertos
+# Web
 NGINX_PORT=8080
 PORT=3000
+
+# Mongo Express
+ME_USER=admin
+ME_PASS=admin123
+ME_PORT=8081
+
+# API de Groq
+GROQ_API_KEY=
 ```
 
-Sustituye los valores de ejemplo por tus propios datos. La contraseña de MongoDB debe coincidir con la de `MONGO_URI`.
+Substitueix els valors d'exemple per les teves pròpies dades. La contrasenya de MongoDB ha de coincidir amb la que apareix a `MONGO_URI`. Introdueix la teva clau API de Groq.
 
-## 6. Iniciar y detener el proyecto
+## 6. Iniciar i aturar el projecte
 
-Construir las imágenes e iniciar todos los servicios:
+Construir les imatges i iniciar tots els serveis:
 
 ```bash
 docker compose up -d --build
 ```
 
-Comprobar el estado de los contenedores:
+Comprovar l'estat dels contenidors:
 
 ```bash
 docker compose ps
 ```
 
-Ver los registros de la aplicación:
+Consultar els registres de l'aplicació:
 
 ```bash
 docker compose logs -f app1
 ```
 
-Detener los contenedores:
+Aturar els contenidors:
 
 ```bash
 docker compose down
 ```
 
-Los datos de MongoDB se conservan en los volúmenes al detener los contenedores.
+Les dades de MongoDB es conserven als volums quan s'aturen els contenidors.
 
-## 7. Acceso a la aplicación
+## 7. Accés a l'aplicació
 
-- ChatAI: `http://localhost:8080`
-- Mongo Express: `http://localhost:8081`
+- ChatIA: [http://localhost:8080](http://localhost:8080)
+- Mongo Express: [http://localhost:8081](http://localhost:8081)
 
-Para acceder desde otro ordenador de la misma red, sustituye `localhost` por la IP del servidor.
+Per accedir-hi des d'un altre ordinador de la mateixa xarxa, substitueix `localhost` per l'adreça IP del servidor.
 
-Mongo Express utiliza las credenciales configuradas en `ME_USER` y `ME_PASS`.
+Mongo Express utilitza les credencials configurades a `ME_USER` i `ME_PASS`.
 
-## 8. Copias de seguridad (Backup)
+## 8. Còpies de seguretat (Backup)
 
-El proyecto incluye un servicio de Backup que utiliza `mongodump` para crear copias de seguridad de MongoDB.
+El projecte inclou un servei de còpies de seguretat que utilitza `mongodump` per crear còpies de MongoDB.
 
-Las copias se guardan en la carpeta `/backups` del contenedor. El script también elimina automáticamente las copias con más de 7 días.
+Les còpies es desen a la carpeta local `backups/`, connectada amb la carpeta `/backups` del contenidor. L'script també elimina automàticament les còpies de més de 7 dies.
 
-Para consultar los registros:
+Consultar els registres:
 
 ```bash
 docker compose logs -f backup
 ```
 
-Para comprobar los archivos de Backup:
+Comprovar els fitxers de còpia de seguretat:
 
 ```bash
 docker compose exec backup ls -lh /backups
 ```
 
-## 9. Integración y despliegue continuo (GitLab CI/CD)
+## 9. Integració i desplegament continus (GitLab CI/CD)
 
-El proyecto utiliza GitLab CI/CD para ejecutar automáticamente las tareas definidas en `.gitlab-ci.yml`.
+El projecte utilitza GitLab CI/CD per executar automàticament les tasques definides a `.gitlab-ci.yml`.
 
-El GitLab Runner ejecuta los trabajos del pipeline cuando se realizan cambios en las ramas configuradas (`test` y `main`).
+El GitLab Runner executa les tasques del pipeline quan es fan canvis a les branques configurades (`test` i `main`).
 
-Para iniciar el Runner manualmente, si no está funcionando como servicio:
+Per iniciar el Runner manualment, si no està funcionant com a servei i està instal·lat a `~/bin`:
 
 ```bash
 ~/bin/gitlab-runner run
 ```
 
-Para comprobar el resultado:
+Per comprovar el resultat:
 
-1. Accede al repositorio en GitLab.
-2. Entra en **Build → Pipelines**.
-3. Selecciona el último pipeline.
-4. Comprueba si los trabajos han terminado correctamente.
-5. Si algún trabajo falla, abre el trabajo correspondiente y revisa los registros para encontrar el error.
+1. Accedeix al repositori de GitLab.
+2. Entra a **Build → Pipelines**.
+3. Selecciona l'últim pipeline.
+4. Comprova si les tasques han finalitzat correctament.
+5. Si alguna tasca falla, obre-la i consulta els registres per trobar l'error.
 
-## 10. Estructura del proyecto
+## 10. Estructura del projecte
 
-- `app/`: código principal de Node.js.
-- `app/controllers/`: lógica de las operaciones.
-- `app/models/`: modelos de MongoDB.
-- `app/routes/`: rutas de la aplicación.
-- `app/public/`: archivos JavaScript y CSS del navegador.
-- `app/views/`: páginas HTML(EJS).
-- `nginx/`: configuración del servidor Nginx.
-- `backups/`: ubicación de las copias de seguridad, si está configurada como carpeta compartida.
-- `docker-compose.yml`: configuración de los servicios Docker.
-- `.gitlab-ci.yml`: configuración del pipeline de GitLab.
+- `app/`: codi principal de Node.js.
+- `app/controllers/`: controladors.
+- `app/models/`: models de MongoDB.
+- `app/routes/`: rutes de l'aplicació.
+- `app/public/`: fitxers JavaScript i CSS.
+- `app/views/`: plantilles EJS.
+- `nginx/`: configuració del servidor Nginx.
+- `backups/`: còpies de seguretat de MongoDB.
+- `logs/`: registres de Nginx.
+- `web/`: carpeta del projecte web.
+- `backup.sh`: script de còpies de seguretat.
+- `docker-compose.yml`: configuració dels serveis Docker.
+- `.gitlab-ci.yml`: configuració del pipeline de GitLab.

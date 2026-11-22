@@ -181,7 +181,7 @@ function togglePassword(input, button){
 }
 
 window.socket.on("roomCreated", function(){
-    console.log("Получено событие roomCreated");
+    console.log("S'ha rebut l'esdeveniment roomCreated");
     loadRooms();
 });
 
@@ -192,4 +192,3 @@ showCreatePassword.addEventListener("click", function(){
 });
 
 loadRooms();
-
