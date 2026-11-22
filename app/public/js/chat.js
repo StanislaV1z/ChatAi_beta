@@ -52,7 +52,7 @@ async function usrStatus() {
     }
 
     const statusList = roomMembers.map(member => {
-        return onlineUsers.includes(member) ? `online ${member}` : `offline ${member}`;
+        return onlineUsers.includes(member) ? `En línia: ${member}` : `Fora de línia: ${member}`;
     });
 
     usrstatus.textContent = statusList.join(" | ");
