@@ -5,3 +5,5 @@ logs/
 *.logbuilds/
 
 builds/
+.env
+app/.env
