@@ -126,7 +126,7 @@ El projecte utilitza GitLab CI/CD per executar automàticament les tasques defin
 
 El GitLab Runner executa les tasques del pipeline quan es fan canvis a les branques configurades (`test` i `main`).
 
-Per iniciar el Runner manualment, si no està funcionant com a servei i està instal·lat a `~/bin`:
+Per iniciar el Runner manualment, si no està funcionant com a servei i està instal·lat a `~/bin`
 
 ```bash
 ~/bin/gitlab-runner run
